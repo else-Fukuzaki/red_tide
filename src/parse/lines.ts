@@ -22,7 +22,7 @@ const TEXT_FORM = /^(\S+)\s+(\d+)細胞\/ml$/i;
 const VALUE_CONTENT = /^[\d\s,・、.\-~mbB濃底]*$/;
 const HAS_VALUE_MARK = /[\d-]/;
 
-const CLOSE_OF: Readonly<Record<BracketOpen, string>> = { "(": ")", "<": ">", "[": "]", "〔": "〕" };
+const CLOSE_OF: Readonly<Record<BracketOpen, string>> = { "(": ")", "<": ">", "[": "]", "〔": "〕", "〈": "〉" };
 const TRENDS: Readonly<Record<string, Trend>> = { "➡": "flat", "→": "flat", "⬆": "up", "↑": "up", "⬇": "down", "↓": "down" };
 
 interface BracketMatch {

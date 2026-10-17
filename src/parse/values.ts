@@ -3,7 +3,8 @@ import type { Depth, DepthValue } from "../types";
 // 括弧の中身の読み取り結果
 export type ParsedValues =
   | { kind: "empty" } // [] など。その日は未検鏡
-  | { kind: "positional"; values: (number | null)[] } // 宣言した深さの順に並ぶ値
+  // 宣言した深さの順に並ぶ値。末尾に続く深さ指定（15,10,13,3,15m-7 の 15m-7）は extras
+  | { kind: "positional"; values: (number | null)[]; extras: DepthValue[] }
   | { kind: "depthSpecified"; depths: DepthValue[] } // 0m-18,2m-11,B-1 のように深さ付き
   | { kind: "invalid"; reason: string };
 
@@ -12,6 +13,7 @@ export type AssignedDepths =
   | { ok: false; reason: string };
 
 const DEFAULT_DEPTHS_BY_COUNT: Readonly<Record<number, readonly Depth[]>> = {
+  3: [0, 5, 10], // 2024年以降の漁業者検鏡の標準
   4: [0, 2, 5, 10],
   5: [0, 2, 5, 10, 15],
 };
@@ -61,23 +63,38 @@ export function parseValues(content: string): ParsedValues {
   if (elements.length === 0) return { kind: "empty" };
   const invalid = elements.find((element) => element.kind === "invalid");
   if (invalid?.kind === "invalid") return { kind: "invalid", reason: `読めない値「${invalid.text}」` };
-  const depthEntries = elements.flatMap((element) => (element.kind === "depth" ? [element.entry] : []));
-  if (depthEntries.length === elements.length) return { kind: "depthSpecified", depths: depthEntries };
-  if (depthEntries.length > 0) return { kind: "invalid", reason: "深さ指定の値と位置指定の値が混在" };
-  return { kind: "positional", values: elements.map((element) => (element.kind === "value" ? element.value : null)) };
+  const firstDepth = elements.findIndex((element) => element.kind === "depth");
+  const leading = firstDepth < 0 ? elements : elements.slice(0, firstDepth);
+  const trailing = firstDepth < 0 ? [] : elements.slice(firstDepth);
+  const depthEntries = trailing.flatMap((element) => (element.kind === "depth" ? [element.entry] : []));
+  if (depthEntries.length !== trailing.length) return { kind: "invalid", reason: "深さ指定の値と位置指定の値が混在" };
+  if (leading.length === 0) return { kind: "depthSpecified", depths: depthEntries };
+  const values = leading.map((element) => (element.kind === "value" ? element.value : null));
+  return { kind: "positional", values, extras: depthEntries };
+}
+
+function withDepths(depths: readonly Depth[], values: (number | null)[], assumed: boolean): AssignedDepths {
+  return { ok: true, depths: depths.map((depth, i) => ({ depth, value: values[i] ?? null })), assumed };
+}
+
+function isPrefixOf(prefix: readonly Depth[], list: readonly Depth[]): boolean {
+  return prefix.length <= list.length && prefix.every((depth, i) => depth === list[i]);
 }
 
 // 位置指定の値に深さを割り当てる。宣言が無ければ値の数から推定する。
+// 宣言より値が少なく、値の数の標準の深さが宣言の先頭と一致するときも標準の深さとみなす
+// （沖合の5層の見出しの下で漁業者が4層だけ測った記事など）。
 export function assignDepths(values: (number | null)[], declared: readonly Depth[] | null): AssignedDepths {
+  const standard = DEFAULT_DEPTHS_BY_COUNT[values.length];
   if (declared) {
-    if (values.length !== declared.length) {
-      return { ok: false, reason: `値の数(${values.length})が宣言した深さの数(${declared.length})と合わない` };
+    if (values.length === declared.length) return withDepths(declared, values, false);
+    if (values.length < declared.length && standard && isPrefixOf(standard, declared)) {
+      return withDepths(standard, values, true);
     }
-    return { ok: true, depths: declared.map((depth, i) => ({ depth, value: values[i] ?? null })), assumed: false };
+    return { ok: false, reason: `値の数(${values.length})が宣言した深さの数(${declared.length})と合わない` };
   }
-  const assumed = DEFAULT_DEPTHS_BY_COUNT[values.length];
-  if (!assumed) return { ok: false, reason: `深さの宣言が無く、値の数(${values.length})から深さを決められない` };
-  return { ok: true, depths: assumed.map((depth, i) => ({ depth, value: values[i] ?? null })), assumed: true };
+  if (!standard) return { ok: false, reason: `深さの宣言が無く、値の数(${values.length})から深さを決められない` };
+  return withDepths(standard, values, true);
 }
 
 // 行末の追加層 "20m-60,25m-50" / "0.5m-1500" を読む

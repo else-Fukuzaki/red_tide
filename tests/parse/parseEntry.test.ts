@@ -28,8 +28,22 @@ describe.each([
   [7, { ok: 80 }, { "offshore/chattonella": 12, "fisher/chattonella": 68 }],
   [30, { needs_review: 6 }, { "unknown/cochlodinium": 4, "unknown/karenia": 2 }],
   [40, { ok: 76, needs_review: 3 }, { "offshore/karenia": 21, "fisher/karenia": 58 }],
-  [100, { ok: 46, needs_review: 5 }, { "offshore/chattonella": 9, "offshore/karenia": 2, "fisher/chattonella": 40 }],
+  // 100: 楠浦湾のシャトネラ (2,4,6,1,2) は8層の宣言の先頭5層とみなして ok（深さの推定）
+  [100, { ok: 47, needs_review: 4 }, { "offshore/chattonella": 9, "offshore/karenia": 2, "fisher/chattonella": 40 }],
   [150, {}, {}],
+  [155, { ok: 39 }, { "fisher/chattonella": 39 }],
+  [
+    188,
+    { ok: 123, needs_review: 3 },
+    {
+      "unknown/chattonella": 62,
+      "unknown/cochlodinium": 31,
+      "offshore/chattonella": 17,
+      "offshore/cochlodinium": 15,
+      "offshore/karenia": 1,
+    },
+  ],
+  [216, { ok: 38 }, { "unknown/unknown": 38 }],
   [200, { ok: 65 }, { "offshore/chattonella": 14, "fisher/chattonella": 51 }],
   [246, { ok: 60, needs_review: 1 }, { "fisher/karenia": 61 }],
   [264, { ok: 69 }, { "offshore/unknown": 29, "fisher/unknown": 40 }],
@@ -115,6 +129,48 @@ describe("parseEntry の中身", () => {
 
     expect(find(observations, "姫戸")).toMatchObject({ time: "10:25", category: "offshore" });
     expect(find(observations, "幣串長鼻").depths.at(-1)).toEqual({ depth: 15, value: 0 });
+  });
+
+  it("155: 宣言 0,2,5,10,15m の下の4個の値は 0,2,5,10m とみなす", () => {
+    const station = find(parseFixture(155).observations, "幣串漁場", "12:00");
+
+    expect(station).toMatchObject({ status: "ok", depthsAssumed: true, species: "chattonella", category: "fisher" });
+    expect(station.depths).toEqual([
+      { depth: 0, value: 0 },
+      { depth: 2, value: null },
+      { depth: 5, value: 0 },
+      { depth: 10, value: 1 },
+    ]);
+  });
+
+  it("216: 宣言が無い3個の値は 0,5,10m とみなす", () => {
+    const station = find(parseFixture(216).observations, "葛輪木ノ根");
+
+    expect(station).toMatchObject({ status: "ok", depthsAssumed: true });
+    expect(station.depths).toEqual([
+      { depth: 0, value: 0 },
+      { depth: 5, value: 0 },
+      { depth: 10, value: 0 },
+    ]);
+  });
+
+  it("188: (シャトネラ)〔コクロ〕〈カレニア〉 を括弧の形で振り分ける", () => {
+    const { observations } = parseFixture(188);
+    const kuzurezaki = observations.filter((o) => o.station === "宮ノ浦崩崎" && o.time === "14:30");
+
+    expect(kuzurezaki.map((o) => [o.species, o.status, o.depthsAssumed])).toEqual([
+      ["chattonella", "ok", true],
+      ["cochlodinium", "ok", true],
+    ]);
+    expect(kuzurezaki[1]?.depths).toEqual([
+      { depth: 0, value: 2000 },
+      { depth: 5, value: 100 },
+      { depth: 10, value: 30 },
+    ]);
+    const nosaba = observations.filter((o) => o.station === "ノサバ");
+    expect(nosaba.map((o) => o.species)).toEqual(["chattonella", "cochlodinium", "karenia"]);
+    expect(nosaba[2]).toMatchObject({ status: "ok", category: "offshore", depthsAssumed: false });
+    expect(nosaba[2]?.depths.map((d) => d.value)).toEqual([2, 3, 2, 0, 0]);
   });
 
   it("150: まとめ記事は 0 件でコメントだけ", () => {

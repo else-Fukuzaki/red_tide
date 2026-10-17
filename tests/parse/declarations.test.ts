@@ -43,6 +43,25 @@ describe("parseSpeciesDeclaration", () => {
     });
   });
 
+  it("コクロ だけでもコクロディニウム", () => {
+    expect(parseSpeciesDeclaration("(シャトネラ)〔コクロ〕")).toEqual({
+      species: ["chattonella", "cochlodinium"],
+      byBracket: { "(": "chattonella", "〔": "cochlodinium" },
+    });
+  });
+
+  it("括弧に囲まれていない コクロ は宣言にしない（データ行・注意書き）", () => {
+    expect(parseSpeciesDeclaration("コクロ(16・100・88・6)")).toBeNull();
+    expect(parseSpeciesDeclaration("カレニアやコクロも散見されているため注意")?.species).toEqual(["karenia"]);
+  });
+
+  it("〈 〉 も種の括弧として対応付ける", () => {
+    expect(parseSpeciesDeclaration("(シャトネラ)〔コクロ〕〈カレニア〉")).toEqual({
+      species: ["chattonella", "cochlodinium", "karenia"],
+      byBracket: { "(": "chattonella", "〔": "cochlodinium", "〈": "karenia" },
+    });
+  });
+
   it("文章の中の種名は宣言にしない", () => {
     expect(parseSpeciesDeclaration("コクロディニウムが散見された他、田浦・姫戸の表層でカレニアが確認されました。")).toBeNull();
   });

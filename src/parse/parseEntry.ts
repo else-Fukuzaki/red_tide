@@ -61,7 +61,7 @@ function resolveGroup(group: ValueGroup, declared: Depth[] | null, extras: Depth
       return { ok: true, depths: mergeDepths(values.depths, extras), assumed: false };
     case "positional": {
       const assigned = assignDepths(values.values, declared);
-      return assigned.ok ? { ...assigned, depths: mergeDepths(assigned.depths, extras) } : assigned;
+      return assigned.ok ? { ...assigned, depths: mergeDepths(assigned.depths, [...values.extras, ...extras]) } : assigned;
     }
   }
 }

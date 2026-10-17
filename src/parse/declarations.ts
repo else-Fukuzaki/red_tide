@@ -2,7 +2,7 @@ import type { Category, Depth, Species } from "../types";
 
 // 正規化済みの行を前提にする（normalizeLine を通したもの）
 
-export type BracketOpen = "(" | "<" | "[" | "〔";
+export type BracketOpen = "(" | "<" | "[" | "〔" | "〈"; // 〈 〉(U+3008/U+3009) は NFKC で変わらない
 
 export interface SpeciesDeclaration {
   species: Species[]; // 宣言の順
@@ -12,10 +12,12 @@ export interface SpeciesDeclaration {
 const SPECIES_PATTERNS: ReadonlyArray<readonly [Exclude<Species, "unknown">, RegExp]> = [
   ["chattonella", /シャッ?トッ?ネラ/g],
   ["karenia", /カレニア(?:ミキモトイ)?|ミキモトイ/g],
-  ["cochlodinium", /コクロデ[ィイ]ニウム/g],
+  // 「〔コクロ〕」のように括弧で囲んだ略記も読む。括弧の外の「コクロ」はデータ行（"コクロ(16・100・88・6)"）や
+  // 注意書き（"カレニアやコクロも散見"）に出てくるので宣言にしない。
+  ["cochlodinium", /コクロデ[ィイ]ニウム|(?<=[(<[〔〈]\s*)コクロ/g],
 ];
 
-const BRACKET_OPENS: readonly BracketOpen[] = ["(", "<", "[", "〔"];
+const BRACKET_OPENS: readonly BracketOpen[] = ["(", "<", "[", "〔", "〈"];
 
 const CATEGORY_HEADINGS: ReadonlyArray<readonly [string, Category]> = [
   ["【沖合】", "offshore"],

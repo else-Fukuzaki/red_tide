@@ -32,7 +32,7 @@ describe("parseDataLine", () => {
       trend: "up",
       time: "12:10",
       station: "幣串漁場",
-      groups: [{ bracket: "(", values: { kind: "positional", values: [120, 110, 130, 80] } }],
+      groups: [{ bracket: "(", values: { kind: "positional", values: [120, 110, 130, 80], extras: [] } }],
       extras: [
         { depth: 20, value: 60 },
         { depth: 25, value: 50 },
@@ -53,6 +53,21 @@ describe("parseDataLine", () => {
     const line = parseDataLine("16:30 横島西 (19,12,7,11,3,1,0) <5m-10,10m-57>");
 
     expect(line?.kind === "values" && line.groups.map((g) => g.bracket)).toEqual(["(", "<"]);
+  });
+
+  it("〈 〉 も値の括弧として読む", () => {
+    const line = parseDataLine("10:55 ノサバ (24,23,19,21,13)〔16,88,64,8,32〕〈2,3,2,0,0〉");
+
+    expect(line?.kind === "values" && line.groups.map((g) => g.bracket)).toEqual(["(", "〔", "〈"]);
+    expect(line?.kind === "values" && line.groups[2]?.values).toEqual({ kind: "positional", values: [2, 3, 2, 0, 0], extras: [] });
+  });
+
+  it("括弧の中の末尾の深さ指定は同じ括弧の追加層", () => {
+    expect(parseDataLine("10:10 宮之浦 ダム下 (15,10,13,3,15m-7)")).toMatchObject({
+      station: "宮之浦 ダム下",
+      groups: [{ bracket: "(", values: { kind: "positional", values: [15, 10, 13, 3], extras: [{ depth: 15, value: 7 }] } }],
+      extras: [],
+    });
   });
 
   it("[] は空の値", () => {
