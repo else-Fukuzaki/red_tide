@@ -1,0 +1,89 @@
+import { describe, expect, it, vi } from "vitest";
+import { entryUrl, fetchEntry, fetchLatestEntryNo, latestEntryNoFromRss, planTargets, type FetchLike } from "../../src/ingest/blog";
+import { loadFixture } from "../helpers";
+
+function fakeFetch(responses: Record<string, () => Response>): FetchLike {
+  return vi.fn(async (url: string) => {
+    const respond = responses[url];
+    if (!respond) throw new Error(`unexpected ${url}`);
+    return respond();
+  });
+}
+
+describe("latestEntryNoFromRss", () => {
+  it("RSS の最大の記事番号", () => {
+    expect(latestEntryNoFromRss(loadFixture("rss.xml"))).toBe(281);
+  });
+
+  it("記事が無ければ null", () => {
+    expect(latestEntryNoFromRss("<rss></rss>")).toBeNull();
+  });
+});
+
+describe("planTargets", () => {
+  it("初回は 1 から最新まで", () => {
+    expect(planTargets([], 5)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("保存済みの次から最新までと、最新3件の取り直し", () => {
+    expect(planTargets([1, 2, 278], 281)).toEqual([279, 280, 281]);
+    expect(planTargets([1, 281], 283)).toEqual([281, 282, 283]);
+  });
+
+  it("新しい記事が無くても最新3件は取り直す", () => {
+    expect(planTargets([279, 280, 281], 281)).toEqual([279, 280, 281]);
+  });
+});
+
+describe("fetchEntry", () => {
+  it("200 なら HTML を返し、転送を追わず User-Agent を付ける", async () => {
+    const fetchFn = fakeFetch({ [entryUrl(281)]: () => new Response("<html>ok</html>", { status: 200 }) });
+
+    await expect(fetchEntry(281, fetchFn)).resolves.toEqual({ kind: "ok", html: "<html>ok</html>" });
+    expect(fetchFn).toHaveBeenCalledWith(entryUrl(281), { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0" } });
+  });
+
+  it("エラーページへの 302 は削除済み", async () => {
+    const fetchFn = fakeFetch({
+      [entryUrl(69)]: () => new Response(null, { status: 302, headers: { location: "https://error.fc2.com/blog/e/404/?c=x" } }),
+    });
+
+    await expect(fetchEntry(69, fetchFn)).resolves.toEqual({ kind: "deleted" });
+  });
+
+  it("それ以外の状態コードは失敗", async () => {
+    const fetchFn = fakeFetch({ [entryUrl(5)]: () => new Response("", { status: 503 }) });
+
+    await expect(fetchEntry(5, fetchFn)).rejects.toThrow("blog-entry-5.html: HTTP 503");
+  });
+
+  it("接続できなければ URL を含む失敗", async () => {
+    const fetchFn: FetchLike = async () => {
+      throw new TypeError("fetch failed");
+    };
+
+    await expect(fetchEntry(5, fetchFn)).rejects.toThrow(`${entryUrl(5)} に接続できない: fetch failed`);
+  });
+});
+
+describe("fetchLatestEntryNo", () => {
+  it("RSS から最新番号を得る", async () => {
+    const fetchFn = fakeFetch({
+      "https://kanriakashiwo.blog.fc2.com/?xml": () => new Response(loadFixture("rss.xml"), { status: 200 }),
+    });
+
+    await expect(fetchLatestEntryNo(fetchFn)).resolves.toBe(281);
+  });
+
+  it("RSS に記事番号が無ければ失敗", async () => {
+    const fetchFn = fakeFetch({ "https://kanriakashiwo.blog.fc2.com/?xml": () => new Response("<rss/>", { status: 200 }) });
+
+    await expect(fetchLatestEntryNo(fetchFn)).rejects.toThrow("記事番号が見つからない");
+  });
+
+  it("RSS が 200 以外なら失敗", async () => {
+    const fetchFn = fakeFetch({ "https://kanriakashiwo.blog.fc2.com/?xml": () => new Response("", { status: 500 }) });
+
+    await expect(fetchLatestEntryNo(fetchFn)).rejects.toThrow("HTTP 500");
+  });
+});
