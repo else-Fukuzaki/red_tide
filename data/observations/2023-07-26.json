@@ -1,0 +1,1615 @@
+{
+  "date": "2023-07-26",
+  "entries": [
+    {
+      "entryNo": 129,
+      "title": "7/26(水)赤潮調査情報（更新終了）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "comment": [
+        "本日も漁業者検鏡と沖合調査を実施。"
+      ]
+    },
+    {
+      "entryNo": 130,
+      "title": "7/26（水）赤潮調査まとめ",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-130.html",
+      "comment": [
+        "本日も漁業者検鏡と沖合調査を実施。",
+        "琵琶首周辺で50,000細胞程の着色が見られ宮之浦、薄井方面へと流出していた為薄井、宮之浦、伊唐地区で粘土散布を実施。明日も状況次第では粘土散布の可能性あり。",
+        "明日も引き続き漁業者検鏡と沖合調査を実施予定。"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2023-07-26",
+      "time": "12:00",
+      "station": "三船新漁場",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 15000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 3000,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 87,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 55,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "12:00　三船新漁場　　　　＜15000,3000,87,55＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "11:55",
+      "station": "福ノ浦大平",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 2500,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 57,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 65,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "11:55　福ノ浦大平　　　　＜1000,2500,57,65＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "11:20",
+      "station": "宮野河内",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 35000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 8500,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 200,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 150,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "11:20　宮野河内　　　　　＜35000,8500,200,150＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:50",
+      "station": "御所浦漁場",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 5000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 1300,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 1000,
+          "level": "warning"
+        },
+        {
+          "depth": 10,
+          "value": 350,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "10:50　御所浦漁場　　　　＜5000,1300,1000,350＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "幣串漁場",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 4500,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 3000,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 400,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 150,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "10:00　幣串漁場　　　　　＜4500,3000,400,150＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "9:45",
+      "station": "伊唐東",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 45000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 6000,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 200,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 100,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:45　　伊唐東　　　　　　＜45000,6000,200,100＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "13:00",
+      "station": "幣串漁場",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 3600,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 675,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 675,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　漁場　　＜3600,-,675,675＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "13:00",
+      "station": "幣串トラ瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1950,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 400,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 300,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　トラ瀬　＜1950,-,400,300＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "13:00",
+      "station": "幣串神社前",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 10000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 300,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 275,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　神社前　＜10000,-,300,275＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "13:00",
+      "station": "幣串赤瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 400,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 250,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 150,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　赤瀬　　＜400,-,250,150＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "三船新漁場",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 34,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 12,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 16,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 10,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "三　船　新漁場　＜34,12,16,10＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "三船立石",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 56,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 34,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 17,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 8,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "三　船　立石　　＜56,34,17,8＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "三船一本松",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 30,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 40,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": null,
+          "level": null
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "三　船　一本松　＜30,-,40,-＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "幣串漁場",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 2950,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 625,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 350,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　漁場　　＜2950,-,625,350＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "幣串トラ瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1500,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 1075,
+          "level": "warning"
+        },
+        {
+          "depth": 10,
+          "value": 625,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　トラ瀬　＜1500,-,1075,625＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "幣串神社前",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 4000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 1250,
+          "level": "warning"
+        },
+        {
+          "depth": 10,
+          "value": 500,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　神社前　＜4000,-,1250,500＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "幣串赤瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 575,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 250,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　赤瀬　　＜1000,-,575,250＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "幣串片側",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 775,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 175,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 50,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　片側　　＜775,-,175,50＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "白瀬漁場",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 3000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 1000,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 450,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 150,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "白　瀬　漁場　　＜3000,1000,450,150＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "葛輪黒崎",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 675,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 325,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 300,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 200,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "葛　輪　黒崎　　＜675,325,300,200＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "葛輪長瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1875,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 1150,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 150,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 175,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "葛　輪　長瀬　　＜1875,1150,150,175＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "葛輪木ノ根",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1300,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 1175,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 375,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 150,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "葛　輪　木ノ根　＜1300,1175,375,150＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "脇崎漁場沖",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1250,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 175,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 160,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 10,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "脇崎　漁場沖　　＜1250,175,160,10＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "脇崎漁場",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1200,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 750,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 250,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 47,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "脇崎　漁場　　　＜1200,750,250,47＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "本浦野島北",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 256,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 101,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 22,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 71,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "本浦　野島北　　＜256,101,22,71＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "本浦木ノ根",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1325,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 236,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 190,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 170,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "本浦　木ノ根　　＜1325,236,190,170＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "本浦保育園下",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 750,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 54,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 40,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 26,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "本浦　保育園下　＜750,54,40,26＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "宮ノ浦崩崎",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 140,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 20,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 20,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "宮ノ浦　崩崎　　＜140,-,20,20＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "宮ノ浦ダム下",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 200,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 20,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 100,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "宮ノ浦　ダム下　＜200,-,20,100＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "宮ノ浦白拍子",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 640,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 180,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 20,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "宮ノ浦　白拍子　＜640,-,180,20＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "伊唐琵琶首",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1250,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 80,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 50,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 100,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊　唐　琵琶首　＜1250,80,50,100＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "伊唐エビス前",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 240,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 180,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 70,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 50,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊　唐　エビス前＜240,180,70,50＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "伊唐湾奥",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 2500,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 1000,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 40,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 30,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊　唐　湾奥　　＜2500,1000,40,30＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "伊唐板ノ浦中",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 600,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 130,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 70,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 30,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊　唐　板ノ浦中＜600,130,70,30＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "伊唐板ノ浦下",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 160,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 310,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 30,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 20,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊　唐　板ノ浦下＜160,310,30,20＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "薄井乳ノ瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 121,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 132,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 52,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 50,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "薄　井　乳ノ瀬　＜121,132,52,50＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "薄井円崎",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 635,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 212,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 122,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 25,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "薄　井　円崎　　＜635,212,122,25＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "薄井鵜ノ瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 325,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 189,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 52,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 30,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "薄　井　鵜ノ瀬　＜325,189,52,30＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "薄井一先鼻",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 170,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 110,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 45,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 10,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "薄　井　一先鼻　＜170,110,45,10＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "薄井18会",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 470,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 317,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 225,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 57,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "薄　井　18会　　＜470,317,225,57＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "福ノ浦辰ノ鼻",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 125,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 32,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 25,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "福ノ浦　辰ノ鼻　＜125,-,32,25＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "advisory"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "福ノ浦大平",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 15,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 25,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 6,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "福ノ浦　大平　　＜15,-,25,6＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "福ノ浦大平湾奥",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 16,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 18,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 10,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "福ノ浦　大平湾奥＜16,-,18,10＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-26",
+      "time": "10:00",
+      "station": "御所浦漁場",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 2500,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 1500,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 100,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 30,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "御所浦　漁場　　＜2500,1500,100,30＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-129.html",
+      "level": "warning"
+    }
+  ],
+  "summary": {
+    "date": "2023-07-26",
+    "maxLevel": "warning",
+    "recordCount": 44,
+    "reviewCount": 0
+  }
+}

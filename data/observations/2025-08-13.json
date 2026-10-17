@@ -1,0 +1,597 @@
+{
+  "date": "2025-08-13",
+  "entries": [
+    {
+      "entryNo": 256,
+      "title": "赤潮調査情報（更新終了）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "comment": [
+        "本日、沖合調査を実施。"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2025-08-13",
+      "time": "11:00",
+      "station": "ノサバ瀬戸",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 2,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 2,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "11:00　ノサバ瀬戸　　（1,2,2,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "10:30",
+      "station": "嵐口",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 7,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 43,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 7,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 12,
+          "level": "warning"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "10:30　嵐口　　　　　（7,43,7,12）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "warning"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "10:00",
+      "station": "姫戸ブイ",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 2,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 9,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 17,
+          "level": "warning"
+        },
+        {
+          "depth": 10,
+          "value": 8,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "10:00　姫戸ブイ　　　（2,9,17,8）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "warning"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "9:45",
+      "station": "樋島東",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 4,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 98,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 22,
+          "level": "warning"
+        },
+        {
+          "depth": 10,
+          "value": 13,
+          "level": "warning"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:45　樋島東　　　　　（4,98,22,13）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "warning"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "9:35",
+      "station": "田浦",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 9,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 17,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 6,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 3,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:35　田浦　　　　　　（9,17,6,3）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "warning"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "9:15",
+      "station": "芦北沖",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 9,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 21,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 7,
+          "level": "advisory"
+        },
+        {
+          "depth": 10,
+          "value": 11,
+          "level": "warning"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:15　芦北沖　　　　　（9,21,7,11）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "warning"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "8:55",
+      "station": "御所浦島採石場",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 5,
+          "level": "advisory"
+        },
+        {
+          "depth": 2,
+          "value": 7,
+          "level": "advisory"
+        },
+        {
+          "depth": 5,
+          "value": 11,
+          "level": "warning"
+        },
+        {
+          "depth": 10,
+          "value": 7,
+          "level": "advisory"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:55　御所浦島　採石場（5,7,11,7）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "warning"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "8:35",
+      "station": "湯ノ口沖",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 1,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:35　湯ノ口沖　　　　（0,1,0,1）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "8:25",
+      "station": "幣串長鼻",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:25　幣串 　　長鼻　　（0,0,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "8:10",
+      "station": "伊唐小伊唐東",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:10　伊唐　　小伊唐東（0,0,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "8:00",
+      "station": "伊唐琵琶首",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:00　伊唐　　琵琶首　（0,0,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "7:50",
+      "station": "宮ノ浦ダム下",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "7:50　宮ノ浦　ダム下　（0,0,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "7:30",
+      "station": "幣串漁場",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串 漁場 　（0,-,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "7:30",
+      "station": "幣串トラ瀬",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串 トラ瀬 （0,-,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "7:30",
+      "station": "幣串神社前",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串 神社前 （0,-,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-08-13",
+      "time": "7:30",
+      "station": "幣串赤島",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串 赤島 　（0,-,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-256.html",
+      "level": "none"
+    }
+  ],
+  "summary": {
+    "date": "2025-08-13",
+    "maxLevel": "warning",
+    "recordCount": 16,
+    "reviewCount": 0
+  }
+}

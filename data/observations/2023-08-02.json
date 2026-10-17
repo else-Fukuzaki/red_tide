@@ -1,0 +1,201 @@
+{
+  "date": "2023-08-02",
+  "entries": [
+    {
+      "entryNo": 138,
+      "title": "8/2（水）赤潮調査情報（更新終了）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-138.html",
+      "comment": [
+        "着色等があった場合は、検鏡を！"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2023-08-02",
+      "time": null,
+      "station": "幣串漁場",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 2,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 5,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 3,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　漁場　　＜2,-,5,3＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-138.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-08-02",
+      "time": null,
+      "station": "幣串トラ瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 3,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 5,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 8,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　トラ瀬　＜3,-,5,8＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-138.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-08-02",
+      "time": null,
+      "station": "幣串神社前",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 5,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 3,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 5,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　神社前　＜5,-,3,5＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-138.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-08-02",
+      "time": null,
+      "station": "幣串赤瀬",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 3,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　赤瀬　　＜3,-,0,0＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-138.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-08-02",
+      "time": null,
+      "station": "幣串片側",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣　串　片側　　＜0,-,1,0＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-138.html",
+      "level": "none"
+    }
+  ],
+  "summary": {
+    "date": "2023-08-02",
+    "maxLevel": "none",
+    "recordCount": 5,
+    "reviewCount": 0
+  }
+}

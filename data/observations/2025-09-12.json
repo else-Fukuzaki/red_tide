@@ -1,0 +1,1607 @@
+{
+  "date": "2025-09-12",
+  "entries": [
+    {
+      "entryNo": 268,
+      "title": "9/12(金)赤潮調査情報(更新終了)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "comment": [
+        "本日、漁業者検鏡と沖合調査を実施。",
+        "細胞数は全域で減少しているが、しばらくは再発生の可能性があるため注意。",
+        "明日の沖合調査はお休み。漁業者検鏡は各自の判断で実施してください。"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2025-09-12",
+      "time": "10:25",
+      "station": "獅子島西",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "10：25  獅子島西　　　(0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "9:55",
+      "station": "楠浦湾",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9：55　楠浦湾　　　　(0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "9:20",
+      "station": "嵐口",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 1,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9：20　嵐口　　　　　(1・0・0・1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "9:00",
+      "station": "姫戸ブイ",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 2,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 2,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇9：00　姫戸ブイ　　　(0・2・2・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "8:45",
+      "station": "樋島東",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇8：45　樋島東　　　　(0・1・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "8:20",
+      "station": "御所浦島採石場",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇8：20　御所浦島採石場(0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "8:00",
+      "station": "湯ノ口沖",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇8：00　湯ノ口沖　　　(0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:50",
+      "station": "幣串長鼻沖",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡7：50　幣串長鼻沖　　(1・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:35",
+      "station": "伊唐琵琶首沖",
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇7：35　伊唐琵琶首沖　(0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:00",
+      "station": "福ノ浦辰ノ鼻",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡福ノ浦　辰ノ鼻　(0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:00",
+      "station": "福ノ浦大平",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇福ノ浦　大　平　(0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:00",
+      "station": "福ノ浦大平奥",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇福ノ浦　大平奥　(0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:00",
+      "station": "脇崎漁場",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "up",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬆脇　崎　漁場　　(0・0・1・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:00",
+      "station": "脇崎ヘタ",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 2,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 1,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "up",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬆脇　崎　ヘタ　　(1・2・0・1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:00",
+      "station": "宮ノ浦崩崎",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇宮ノ浦　崩崎　　(0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:00",
+      "station": "宮ノ浦ダム下",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡宮ノ浦　ダム下　(0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "7:00",
+      "station": "宮ノ浦白拍子",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇宮ノ浦　白拍子　(0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "薄井一先鼻",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 2,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "up",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬆薄　井　一先鼻　(1・1・1・2)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "薄井鵜ノ瀬",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇薄　井　鵜ノ瀬　(0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "薄井円崎",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡薄　井　円崎　　(0・0・1・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "薄井18会",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡薄　井　18会　　(0・0・1・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "薄井乳ノ瀬",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡薄　井　乳ノ瀬　(1・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "幣串トラ瀬",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇幣　串　トラ瀬　 (1・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "幣串漁場",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇幣　串　漁場　 　(1・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "幣串神社前",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡幣　串　神社前 　(0・-・1・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "幣串赤島",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇幣　串　赤島　　 (1・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "幣串片側",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡幣　串　片側　 　(0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "葛輪木ノ根",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡葛　輪　木ノ根　 (0・0・1・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "葛輪長瀬",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡葛　輪　長瀬　　 (0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "葛輪黒崎",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇葛　輪　黒崎　　 (0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "御所浦1号",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇御所浦　１号　 　(1・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "御所浦2号",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡御所浦　２号　 　(0・-・1・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "伊唐えびす前",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 3,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "up",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬆伊　唐　えびす前 (0・0・3・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "伊唐琵琶首",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡伊　唐　琵琶首　 (0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "伊唐湾奥",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡伊　唐　湾奥　　 (0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "伊唐板ノ浦上",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡伊　唐　板ノ浦上 (0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "伊唐板ノ浦中",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡伊　唐　板ノ浦中 (0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "伊唐板ノ浦下",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡伊　唐　板ノ浦下 (0・0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "三船立石",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡三　船　立石　　 (0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "三船新漁場",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡三　船　新漁場　 (0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "三船一本松",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡三　船　一本松　 (0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "本浦木ノ根",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 1,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "up",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬆本　浦　木ノ根 　(0・-・0・1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "本浦野島北",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "down",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "⬇本　浦　野島北　 (0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-12",
+      "time": "6:00",
+      "station": "本浦保育園下",
+      "category": "fisher",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": null,
+          "level": null
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡本　浦　保育園下 (0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-268.html",
+      "level": "none"
+    }
+  ],
+  "summary": {
+    "date": "2025-09-12",
+    "maxLevel": "none",
+    "recordCount": 44,
+    "reviewCount": 0
+  }
+}

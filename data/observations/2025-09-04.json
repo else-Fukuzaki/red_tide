@@ -1,0 +1,486 @@
+{
+  "date": "2025-09-04",
+  "entries": [
+    {
+      "entryNo": 260,
+      "title": "9/4(木)赤潮調査情報　(更新終了)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "comment": [
+        "本日漁業者検鏡実施"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "宮ノ浦崩崎",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "宮ノ浦　崩崎　(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "宮ノ浦ダム下",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "宮ノ浦　ダム下(1・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "宮ノ浦白拍子",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "宮ノ浦　白拍子(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "幣串トラ瀬",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 2,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 4,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串　トラ瀬　(0・2・4)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "幣串漁場",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串　漁場　　(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "幣串神社前",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串　神社前　(0・1・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "幣串赤島",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串　赤島　　(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "幣串片側",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "幣串　片側　　(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "伊唐板ノ浦上",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊唐　板ノ浦上(1・1・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "伊唐板ノ浦中",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊唐　板ノ浦中(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "伊唐琵琶首",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊唐　琵琶首　(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "伊唐エビス前",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊唐　エビス前(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "伊唐湾奥",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "伊唐　湾奥　　(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "御所浦1号",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 1,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "御所浦1号　　(0・0・1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    },
+    {
+      "date": "2025-09-04",
+      "time": null,
+      "station": "御所浦2号",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": true,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "御所浦2号　　(0・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-260.html",
+      "level": "none"
+    }
+  ],
+  "summary": {
+    "date": "2025-09-04",
+    "maxLevel": "none",
+    "recordCount": 15,
+    "reviewCount": 0
+  }
+}

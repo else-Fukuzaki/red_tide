@@ -1,0 +1,313 @@
+{
+  "date": "2024-08-13",
+  "entries": [
+    {
+      "entryNo": 253,
+      "title": "8/13(火)赤潮調査情報（更新終了）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "comment": [
+        "本日、沖合調査を実施。",
+        "漁業者は着色等を確認した場合必ず検鏡を。",
+        "全域で細胞数は減少。",
+        "今年の赤潮は終了。お疲れ様でした。",
+        "8月13日（火）長潮"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2024-08-13",
+      "time": "10:30",
+      "station": "獅子島西",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "10:30 獅子島西 [0,0,0,0]",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-08-13",
+      "time": "10:15",
+      "station": "楠浦湾",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 5,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 10,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "10:15 楠浦湾 [5,10,0,0]",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-08-13",
+      "time": "9:45",
+      "station": "嵐口",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 5,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:45 嵐口 [0,0,5,0]",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-08-13",
+      "time": "9:30",
+      "station": "御所浦島採石場沖",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:30 御所浦島採石場沖 [0,0,0,0]",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-08-13",
+      "time": "9:15",
+      "station": "湯ノ口沖",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:15 湯ノ口沖 [0,0,0,0]",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-08-13",
+      "time": "9:05",
+      "station": "幣串長鼻沖",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:05 幣串長鼻沖 [0,0,0,0]",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-08-13",
+      "time": "8:50",
+      "station": "伊唐琵琶首沖",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:50 伊唐琵琶首沖 [0,0,0,0]",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-08-13",
+      "time": "8:40",
+      "station": "脇崎漁場",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:40 脇崎漁場 [0,0,0,0]",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-253.html",
+      "level": "none"
+    }
+  ],
+  "summary": {
+    "date": "2024-08-13",
+    "maxLevel": "none",
+    "recordCount": 8,
+    "reviewCount": 0
+  }
+}

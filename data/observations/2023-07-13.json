@@ -1,0 +1,548 @@
+{
+  "date": "2023-07-13",
+  "entries": [
+    {
+      "entryNo": 115,
+      "title": "7/13（木）赤潮調査情報（更新終了）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "comment": [
+        "本日も漁業者検鏡と水研合同沖合調査を実施。",
+        "全魚種全魚齢検鏡結果を確認後、各地区で給餌の判断を！",
+        "本日より漁業者検鏡は各地区の判断で。",
+        "また、着色等があった場合は連絡を！",
+        "船上検鏡【0,2,5,10,15,20,30m,Bottom】（シャットネラ）＜カレニアミキモトイ＞〔コクロデイニウム〕※矢印は昨日比"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2023-07-13",
+      "time": "12:10",
+      "station": "宮野河内",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "12:10 宮野河内             (5m-1)                                                      〈52,3,0,0,0,0,0〉",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "12:10",
+      "station": "宮野河内",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(7)から深さを決められない",
+      "raw": "12:10 宮野河内             (5m-1)                                                      〈52,3,0,0,0,0,0〉",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "11:35",
+      "station": "楠浦湾",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 2,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "11:35 楠浦湾　　　      (2m-1,5m-1)　　　　　　 　　　　　　 〈23,18,1,0,0,0〉",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "11:35",
+      "station": "楠浦湾",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(6)から深さを決められない",
+      "raw": "11:35 楠浦湾　　　      (2m-1,5m-1)　　　　　　 　　　　　　 〈23,18,1,0,0,0〉",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "11:10",
+      "station": "栖本",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 2,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "11:10 栖本　　　　　  (0m-1,5m-2)                                             〈51,19,2,2,0,0,0,0〉〔32m-8〕",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "11:10",
+      "station": "栖本",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(8)から深さを決められない",
+      "raw": "11:10 栖本　　　　　  (0m-1,5m-2)                                             〈51,19,2,2,0,0,0,0〉〔32m-8〕",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "11:10",
+      "station": "栖本",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 32,
+          "value": 8,
+          "level": null
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "11:10 栖本　　　　　  (0m-1,5m-2)                                             〈51,19,2,2,0,0,0,0〉〔32m-8〕",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "10:10",
+      "station": "大築島",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(8)から深さを決められない",
+      "raw": "10:10 大築島　　　    （4,39,78,72,14,-,-,-)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "9:40",
+      "station": "姫戸",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(9)から深さを決められない",
+      "raw": "9:40   姫戸　　　　　   (97,143,151,157,116,47,3,8,15)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "9:20",
+      "station": "樋島東",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(8)から深さを決められない",
+      "raw": "9:20   樋島東　　          (87,94,51,25,2,2,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "9:10",
+      "station": "田浦",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(9)から深さを決められない",
+      "raw": "9:10   田浦　　　　    （2,1,1,1,6,2,2,0,0)　　　      〔0m-10〕",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "9:10",
+      "station": "田浦",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 10,
+          "level": "warning"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "9:10   田浦　　　　    （2,1,1,1,6,2,2,0,0)　　　      〔0m-10〕",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "warning"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "8:40",
+      "station": "御所浦島採石場",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(8)から深さを決められない",
+      "raw": "8:40   御所浦島採石場（0,0,0,1,1,1,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "8:10",
+      "station": "湯ノ口",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "深さの宣言が無く、値の数(8)から深さを決められない",
+      "raw": "8:10   湯ノ口                 (0,0,0,1,0,0,0,0)                     ＜0m-4＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-13",
+      "time": "8:10",
+      "station": "湯ノ口",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 4,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:10   湯ノ口                 (0,0,0,1,0,0,0,0)                     ＜0m-4＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "7:00",
+      "station": "脇崎漁場沖",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡脇崎　漁場沖　　（0,0,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "7:00",
+      "station": "脇崎漁場",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡脇崎　漁場　　　（0,0,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "7:00",
+      "station": "幣串漁場",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡幣　串　漁場 　  （0,0,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "7:00",
+      "station": "幣串トラ瀬",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡幣　串　トラ瀬  （0,0,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "7:00",
+      "station": "幣串神社前",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡幣　串　神社前  （0,0,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "7:00",
+      "station": "幣串片側",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡幣　串　片側　  （0,0,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    },
+    {
+      "date": "2023-07-13",
+      "time": "7:00",
+      "station": "幣串赤瀬",
+      "category": "fisher",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "flat",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "➡幣　串    赤瀬　  （0,0,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-115.html",
+      "level": "none"
+    }
+  ],
+  "summary": {
+    "date": "2023-07-13",
+    "maxLevel": "warning",
+    "recordCount": 22,
+    "reviewCount": 9
+  }
+}

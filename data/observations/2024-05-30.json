@@ -1,0 +1,387 @@
+{
+  "date": "2024-05-30",
+  "entries": [
+    {
+      "entryNo": 159,
+      "title": "5/30(木)　赤潮調査情報（更新終了）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "comment": [
+        "本日、沖合調査を実施。"
+      ]
+    },
+    {
+      "entryNo": 160,
+      "title": "5/30（木）赤潮調査まとめ",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-160.html",
+      "comment": [
+        "本日、沖合調査を実施。",
+        "樋野島東でシャットネラが最大11細胞。",
+        "管内漁場沖でも数細胞確認された。",
+        "今後増殖する可能性もある為要注意。",
+        "※次回の調査は土曜日の予定。"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2024-05-30",
+      "time": "8:00",
+      "station": "宮ノ浦ダム下",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:00　　宮ノ浦ダム下　（0,0,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-05-30",
+      "time": "8:10",
+      "station": "崩崎沖",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:10　　崩崎沖　　　　（1,1,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-05-30",
+      "time": "8:20",
+      "station": "脇崎沖",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 1,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 0,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:20　　脇崎沖　　　　（0,1,1,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-05-30",
+      "time": "8:35",
+      "station": "琵琶首沖",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 2,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 5,
+          "value": 0,
+          "level": "none"
+        },
+        {
+          "depth": 10,
+          "value": 3,
+          "level": "none"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "8:35　　琵琶首沖             (0,0,0,3)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": "none"
+    },
+    {
+      "date": "2024-05-30",
+      "time": "8:45",
+      "station": "小伊唐東",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "8:45　　小伊唐東             (0,0,0,0,1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "9:00",
+      "station": "長鼻沖",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "9:00  　 長鼻沖　　　　   (1,0,0,0,1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "9:05",
+      "station": "幣串漁場",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "9:05　　幣串漁場　　      (0,0,0,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "9:20",
+      "station": "湯ノ口",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "9:20　　湯ノ口                 (2,2,1,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "9:40",
+      "station": "採石場",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "9:40　　採石場                 (3,3,1,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "9:55",
+      "station": "津奈木沖",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "9:55　　津奈木沖　          (1,3,5,1,1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "10:20",
+      "station": "樋島東",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "10:20　 樋島東　　　   　(5,11,6,1,1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "10:35",
+      "station": "姫戸",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "10:35　姫　　 戸              (3,2,5,1,1)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "10:55",
+      "station": "樋島西",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "10:55　樋島西　　　    　(5,3,1,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "11:10",
+      "station": "嵐口",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "11:10　嵐　　 口              (1,3,1,1,3)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "11:35",
+      "station": "ノサバ瀬戸",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "11:35　ノサバ瀬戸         （0,1,1,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "11:55",
+      "station": "獅子島水俣間",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "11:55　獅子島水俣間　  （2,1,1,0,1）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "12:15",
+      "station": "伊唐水俣間",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "12:15　伊唐水俣間         （0,0,2,0,0）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    },
+    {
+      "date": "2024-05-30",
+      "time": "12:30",
+      "station": "伊唐七尾間",
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "値の数(5)が宣言した深さの数(4)と合わない",
+      "raw": "12:30　伊唐七尾間　       (0,0,0,0,0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-159.html",
+      "level": null
+    }
+  ],
+  "summary": {
+    "date": "2024-05-30",
+    "maxLevel": "none",
+    "recordCount": 18,
+    "reviewCount": 14
+  }
+}

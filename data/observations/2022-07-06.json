@@ -1,0 +1,111 @@
+{
+  "date": "2022-07-06",
+  "entries": [
+    {
+      "entryNo": 30,
+      "title": "7/6（水）赤潮定期調査",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-30.html",
+      "comment": [
+        "本日定期調査を実施しました。"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2022-07-06",
+      "time": null,
+      "station": "田浦",
+      "category": "unknown",
+      "species": "cochlodinium",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "文章形式の値（深さ不明）",
+      "raw": "田浦　11細胞/ｍｌ",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-30.html",
+      "level": null
+    },
+    {
+      "date": "2022-07-06",
+      "time": null,
+      "station": "姫戸",
+      "category": "unknown",
+      "species": "cochlodinium",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "文章形式の値（深さ不明）",
+      "raw": "姫戸　4細胞/ｍｌ",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-30.html",
+      "level": null
+    },
+    {
+      "date": "2022-07-06",
+      "time": null,
+      "station": "大築島北",
+      "category": "unknown",
+      "species": "cochlodinium",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "文章形式の値（深さ不明）",
+      "raw": "大築島北　32細胞/ｍｌ",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-30.html",
+      "level": null
+    },
+    {
+      "date": "2022-07-06",
+      "time": null,
+      "station": "楠浦湾",
+      "category": "unknown",
+      "species": "cochlodinium",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "文章形式の値（深さ不明）",
+      "raw": "楠浦湾　4細胞/ｍｌ",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-30.html",
+      "level": null
+    },
+    {
+      "date": "2022-07-06",
+      "time": null,
+      "station": "田浦",
+      "category": "unknown",
+      "species": "karenia",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "文章形式の値（深さ不明）",
+      "raw": "田浦　1細胞/ｍｌ",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-30.html",
+      "level": null
+    },
+    {
+      "date": "2022-07-06",
+      "time": null,
+      "station": "大築島北",
+      "category": "unknown",
+      "species": "karenia",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "文章形式の値（深さ不明）",
+      "raw": "大築島北　1細胞/ｍｌ",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-30.html",
+      "level": null
+    }
+  ],
+  "summary": {
+    "date": "2022-07-06",
+    "maxLevel": null,
+    "recordCount": 6,
+    "reviewCount": 6
+  }
+}
