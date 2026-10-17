@@ -25,7 +25,6 @@ export interface IngestResult {
 }
 
 const REQUEST_INTERVAL_MS = 1000; // ブログに負担をかけないよう1秒に1件
-const RECENT_COUNT = 3;
 
 function parse(html: string, entryNo: number, deps: Pick<IngestDeps, "stationReplacements">): ParsedEntry | null {
   return parseEntry(html, { entryNo, sourceUrl: entryUrl(entryNo), stationReplacements: deps.stationReplacements });
@@ -41,35 +40,48 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-// 1件取得して保存する。保存しなかった理由があれば failed を返す。
-async function fetchOne(entryNo: number, isRecent: boolean, deps: IngestDeps, paths: DataPaths): Promise<FetchOutcome> {
+// 本文はあるのに観測を1件も読めない記事（書式が変わった可能性）。どちらの場合も失敗として知らせて続ける。
+// 保存済みがあれば空のデータで上書きしない。保存済みが無ければ、元 HTML が正なので保存しておく
+// （以後は取り直さないが、パーサを直したあと npm run rebuild で読み直せる）。
+async function handleSuspicious(entryNo: number, html: string, isSaved: boolean, paths: DataPaths): Promise<FetchOutcome> {
+  if (isSaved) {
+    return { kind: "failed", message: `blog-entry-${entryNo}: 本文はあるのに観測を1件も読めないため保存せず前回のまま`, stop: false };
+  }
+  await writeRaw(paths.rawDir, entryNo, html);
+  return { kind: "failed", message: `blog-entry-${entryNo}: 本文はあるのに観測を1件も読めない（保存はした）`, stop: false };
+}
+
+// 1件取得して保存する。保存しなかった理由や読めなかった理由があれば failed を返す。
+async function fetchOne(entryNo: number, isSaved: boolean, deps: IngestDeps, paths: DataPaths): Promise<FetchOutcome> {
   const fetched = await fetchEntry(entryNo, deps.fetchFn);
   if (fetched.kind === "deleted") return { kind: "deleted" };
   const parsed = parse(fetched.html, entryNo, deps);
   // 記事でないページを飛ばして後続を保存すると、この記事は再取得されなくなるので止める
   if (!parsed) return { kind: "failed", message: `blog-entry-${entryNo}: 記事の形をしていない（保存しない）`, stop: true };
-  if (isRecent && isSuspiciousEntry(parsed)) {
-    // 最新3件は毎回取り直すので、記録だけして続ける
-    return { kind: "failed", message: `blog-entry-${entryNo}: 本文はあるのに観測を1件も読めない（保存せず前回のまま）`, stop: false };
-  }
+  if (isSuspiciousEntry(parsed)) return handleSuspicious(entryNo, fetched.html, isSaved, paths);
   await writeRaw(paths.rawDir, entryNo, fetched.html);
   return { kind: "saved" };
 }
 
-async function fetchOneSafely(entryNo: number, isRecent: boolean, deps: IngestDeps, paths: DataPaths): Promise<FetchOutcome> {
+async function fetchOneSafely(entryNo: number, isSaved: boolean, deps: IngestDeps, paths: DataPaths): Promise<FetchOutcome> {
   try {
-    return await fetchOne(entryNo, isRecent, deps, paths);
+    return await fetchOne(entryNo, isSaved, deps, paths);
   } catch (error: unknown) {
     return { kind: "failed", message: `blog-entry-${entryNo}: ${errorMessage(error)}`, stop: true };
   }
 }
 
-async function fetchTargets(targets: number[], latest: number, deps: IngestDeps, paths: DataPaths): Promise<IngestResult> {
+async function fetchTargets(
+  targets: number[],
+  savedEntryNos: ReadonlySet<number>,
+  deps: IngestDeps,
+  paths: DataPaths,
+): Promise<IngestResult> {
   let result: IngestResult = { fetched: [], deleted: [], failures: [] };
   for (const [i, entryNo] of targets.entries()) {
     // 待つのは最初の1件を除く 対象数 - 1 回
     if (i > 0) await deps.sleep(REQUEST_INTERVAL_MS);
-    const outcome = await fetchOneSafely(entryNo, entryNo > latest - RECENT_COUNT, deps, paths);
+    const outcome = await fetchOneSafely(entryNo, savedEntryNos.has(entryNo), deps, paths);
     if (outcome.kind === "saved") {
       result = { ...result, fetched: [...result.fetched, entryNo] };
     } else if (outcome.kind === "deleted") {
@@ -103,9 +115,10 @@ export async function rebuildOutputs(deps: RebuildDeps): Promise<string[]> {
 export async function runIngest(deps: IngestDeps): Promise<IngestResult> {
   const paths = dataPaths(deps.dataDir);
   const latest = await fetchLatestEntryNo(deps.fetchFn);
-  const targets = planTargets(await listRawEntryNos(paths.rawDir), latest);
+  const saved = await listRawEntryNos(paths.rawDir);
+  const targets = planTargets(saved, latest);
   deps.log(`最新の記事 ${latest}、取得 ${targets.length} 件`);
-  const result = await fetchTargets(targets, latest, deps, paths);
+  const result = await fetchTargets(targets, new Set(saved), deps, paths);
   // 取得が途中で止まっても、保存済みの記事から必ず作り直す
   const rebuildFailures = await rebuildOutputs(deps);
   return { ...result, failures: [...result.failures, ...rebuildFailures] };

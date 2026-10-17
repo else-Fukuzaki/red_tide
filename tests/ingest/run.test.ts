@@ -77,7 +77,7 @@ describe("runIngest", () => {
     expect(day.entries[0].sourceUrl).toBe(entryUrl(281));
   });
 
-  it("最新の記事が読めなければ保存せず前回のままにし、失敗として返す", async () => {
+  it("取り直した記事が読めなければ保存済みを上書きせず前回のままにし、失敗として返す", async () => {
     const { rawDir } = dataPaths(dataDir);
     await writeRaw(rawDir, 279, loadFixture("entry-280.html"));
     await writeRaw(rawDir, 280, loadFixture("entry-280.html"));
@@ -92,8 +92,51 @@ describe("runIngest", () => {
 
     const result = await runIngest(options);
 
-    expect(result.failures).toEqual(["blog-entry-281: 本文はあるのに観測を1件も読めない（保存せず前回のまま）"]);
+    const message = "blog-entry-281: 本文はあるのに観測を1件も読めないため保存せず前回のまま";
+    expect(result.failures).toEqual([message]);
+    expect(options.log).toHaveBeenCalledWith(message);
     expect(await readRaw(rawDir, 281)).toBe(loadFixture("entry-281.html"));
+  });
+
+  it("保存していない新しい記事が読めなければ、保存したうえで失敗として返す（パーサ修正後に読み直せるように）", async () => {
+    const { rawDir } = dataPaths(dataDir);
+    await writeRaw(rawDir, 279, loadFixture("entry-280.html"));
+    await writeRaw(rawDir, 280, loadFixture("entry-280.html"));
+    const options = deps(
+      fakeFetch({
+        279: () => new Response(loadFixture("entry-280.html"), { status: 200 }),
+        280: () => new Response(loadFixture("entry-280.html"), { status: 200 }),
+        281: () => new Response(BROKEN_HTML, { status: 200 }),
+      }),
+    );
+
+    const result = await runIngest(options);
+
+    const message = "blog-entry-281: 本文はあるのに観測を1件も読めない（保存はした）";
+    expect(result.failures).toEqual([message]);
+    expect(options.log).toHaveBeenCalledWith(message);
+    expect(result.fetched).toEqual([279, 280]);
+    expect(await readRaw(rawDir, 281)).toBe(BROKEN_HTML);
+  });
+
+  it("追いつき中の古い記事（最新3件より前）が読めなくても、保存して失敗として返し、残りの取得を続ける", async () => {
+    const { rawDir } = dataPaths(dataDir);
+    await writeRaw(rawDir, 276, loadFixture("entry-280.html"));
+    const options = deps(
+      fakeFetch({
+        277: () => new Response(BROKEN_HTML, { status: 200 }),
+        278: () => new Response(loadFixture("entry-280.html"), { status: 200 }),
+        279: () => new Response(loadFixture("entry-280.html"), { status: 200 }),
+        280: () => new Response(loadFixture("entry-280.html"), { status: 200 }),
+        281: () => new Response(loadFixture("entry-281.html"), { status: 200 }),
+      }),
+    );
+
+    const result = await runIngest(options);
+
+    expect(result.failures).toEqual(["blog-entry-277: 本文はあるのに観測を1件も読めない（保存はした）"]);
+    expect(result.fetched).toEqual([278, 279, 280, 281]);
+    expect(await readRaw(rawDir, 277)).toBe(BROKEN_HTML);
   });
 
   it("記事の形でない HTML は保存せず、そこで取得を止めて次回に再取得させる", async () => {

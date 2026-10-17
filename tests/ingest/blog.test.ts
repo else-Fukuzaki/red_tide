@@ -49,6 +49,15 @@ describe("planTargets", () => {
   it("新しい記事が無くても最新3件は取り直す", () => {
     expect(planTargets([279, 280, 281], 281)).toEqual([279, 280, 281]);
   });
+
+  it("保存済みより 100 件を超えて先の記事番号は RSS がおかしいとみなして止める", () => {
+    expect(() => planTargets([1, 181], 282)).toThrow("RSS の最新の記事番号 282 が保存済みの最大 181 より 101 件先にある");
+    expect(planTargets([1, 181], 281)).toHaveLength(100);
+  });
+
+  it("保存済みが無い初回は上限を設けない", () => {
+    expect(planTargets([], 300)).toHaveLength(300);
+  });
 });
 
 describe("fetchEntry", () => {
