@@ -32,13 +32,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          if [ -d data ]; then git add data; fi
           if git diff --cached --quiet; then
             echo "変更なし"
           else
             git commit -m "data: ブログ取り込み $(TZ=Asia/Tokyo date +%F)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
       - name: 取り込みの失敗を通知（GitHub の失敗メール）
-        if: steps.ingest.outcome == 'failure'
+        if: always() && steps.ingest.outcome == 'failure'
         run: exit 1
