@@ -9,6 +9,7 @@ interface Draft {
   workplace: Point & { name: string };
   areas: Record<string, (Point & { basis: string }) | null>;
   offshore: Record<string, Point | null>;
+  areaGroups: { name: string; fisherPrefixes: string[]; offshore: string[] }[];
 }
 interface DepthCell { value: number | null; level: Level | null; species: string | null }
 interface StationView {
@@ -127,7 +128,7 @@ const tiles = readdirSync("prototype/tiles")
   });
 
 const thresholds = JSON.parse(readFileSync("config/thresholds.json", "utf8")) as { species: Record<string, { advisory: number; warning: number }>; unknownSpeciesAs: string };
-const data = { days: viewDays, workplace: draft.workplace, thresholds };
+const data = { days: viewDays, workplace: draft.workplace, thresholds, areaGroups: draft.areaGroups };
 const html = readFileSync("prototype/ui-template.html", "utf8")
   .replace("/*DATA*/null", JSON.stringify(data))
   .replace("/*TILES*/null", JSON.stringify(tiles));
