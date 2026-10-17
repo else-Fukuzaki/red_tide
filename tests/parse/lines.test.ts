@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseContinuation, parseDataLine, parseTimeLine } from "../../src/parse/lines";
+import { parseContinuation, parseDataLine, parseTimeLine, parseUnreadableLine } from "../../src/parse/lines";
 
 describe("parseTimeLine", () => {
   it.each([
@@ -85,6 +85,35 @@ describe("parseDataLine", () => {
     });
   });
 
+  it("括弧の無い値（・区切り2つ以上）は括弧の値と同じく位置で読む", () => {
+    expect(parseDataLine("12:15 小伊唐東 10000・6000・2500・900")).toEqual({
+      kind: "values",
+      trend: null,
+      time: "12:15",
+      station: "小伊唐東",
+      groups: [{ bracket: null, values: { kind: "positional", values: [10000, 6000, 2500, 900], extras: [] } }],
+      extras: [],
+    });
+  });
+
+  it("括弧の無い値の後ろの追加層・欠測・矢印も読む", () => {
+    expect(parseDataLine("⬇葛輪 黒崎 0・-・3 20m-5")).toMatchObject({
+      trend: "down",
+      station: "葛輪 黒崎",
+      groups: [{ bracket: null, values: { kind: "positional", values: [0, null, 3], extras: [] } }],
+      extras: [{ depth: 20, value: 5 }],
+    });
+  });
+
+  it.each([
+    ["脇崎 湾奥 0・2・500?※再度、船上検鏡実施"], // 値の後ろに文字
+    ["福ノ浦 大平 1・2"], // 区切りが1つ
+    ["御所浦 100,000・2・3"], // 区切りが混在（3桁区切りかもしれない）
+    ["⬇本 浦 木ノ根 0・-・0・0)"], // 閉じ括弧だけ
+  ])("括弧の無い値として読まない: %s", (line) => {
+    expect(parseDataLine(line)).toBeNull();
+  });
+
   it("文章形式", () => {
     expect(parseDataLine("田浦 11細胞/ml")).toEqual({ kind: "textForm", station: "田浦", value: 11 });
   });
@@ -96,5 +125,33 @@ describe("parseDataLine", () => {
     ["1"],
   ])("データ行ではない: %s", (line) => {
     expect(parseDataLine(line)).toBeNull();
+  });
+});
+
+describe("parseUnreadableLine", () => {
+  it.each([
+    ["御所浦湾奥0m-30,000", "御所浦湾奥", null],
+    ["1m-100,000", null, null],
+    ["(82,86,31)〔800,2500,300〕", null, null],
+    ["⬆11:10 姫戸ブイ (33,43,5,1,2,1,0,0,0m泥水-53)", "姫戸ブイ", "11:10"],
+    ["ゴニオラックス300~500", "ゴニオラックス", null],
+    ["脇崎 湾奥 0・2・500?※再度、船上検鏡実施", "脇崎 湾奥", null],
+  ])("数字を含む読めない行: %s", (line, station, time) => {
+    expect(parseUnreadableLine(line)).toEqual({ station, time });
+  });
+
+  it.each([
+    ["※水研との合同調査"],
+    ["明日も検鏡を実施。"],
+    ["伊唐エビス前でコクロディニウムが1mで最大228細胞確認された。"],
+    ["7月20日 沖合検鏡"],
+    ["8月12日(火)"],
+    ["7/26(月)沖合調査結果"],
+    ["2025年の調査"],
+    ["11:00 ※矢印は前日比"],
+    ["脇崎沖(オールゼロ)"],
+    ["1"],
+  ])("データらしくない行: %s", (line) => {
+    expect(parseUnreadableLine(line)).toBeNull();
   });
 });

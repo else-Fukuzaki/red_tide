@@ -5,7 +5,7 @@ import { parseExtras, parseValues, type ParsedValues } from "./values";
 // 正規化済みの行を前提にする（normalizeLine を通したもの）
 
 export interface ValueGroup {
-  bracket: BracketOpen;
+  bracket: BracketOpen | null; // null = 括弧の無い値（"小伊唐東 10000・6000・2500・900"）
   values: ParsedValues;
 }
 
@@ -19,7 +19,17 @@ const LINE_HEAD = new RegExp(`^([➡⬆⬇→↑↓])?\\s*(${TIME})?\\s*(.*)$`);
 const CONTINUATION = /^(?:濃?\d+(?:\.\d+)?m\s*-\s*\d+(?:~\d+)?\s*,?\s*)+$/i;
 const SPEC_ONLY = /^(\D.*?)\s*((?:濃?\d+(?:\.\d+)?m\s*-\s*\d+(?:~\d+)?\s*,?\s*)+)$/i;
 const TEXT_FORM = /^(\S+)\s+(\d+)細胞\/ml$/i;
-const VALUE_CONTENT = /^[\d\s,・、.\-~mbB濃底]*$/;
+const VALUE_CONTENT = /^(?:[\d\s,・、.\-~mbB濃底]|以上)*$/;
+// 括弧の無い値の行（"小伊唐東 10000・6000・2500・900 20m-5"）。値は数か欠測 - で、区切りが2つ以上
+const BARE_VALUE = String.raw`(?:\d+(?:~\d+)?(?:以上)?|-)`;
+const BARE_VALUES = new RegExp(
+  String.raw`^(\D.*?)\s*(${BARE_VALUE}(?:\s*[,・、]\s*${BARE_VALUE}){2,})\s*((?:濃?\d+(?:\.\d+)?m\s*-\s*\d+(?:~\d+)?\s*,?\s*)*)$`,
+  "i",
+);
+// 読めない行のうちデータらしいもの：括弧の中の数字、"1・2" のような数の並び、3桁以上の数
+const DATA_LIKE = [/[(<[〔〈][^)>\]〕〉]*\d/, /\d\s*[,・、]\s*\d/, /\d{3,}/] as const;
+const YEAR = /\d{4}年/g;
+const UNREADABLE_STATION = /^[^\d(<[〔〈]*/;
 const HAS_VALUE_MARK = /[\d-]/;
 
 const CLOSE_OF: Readonly<Record<BracketOpen, string>> = { "(": ")", "<": ">", "[": "]", "〔": "〕", "〈": "〉" };
@@ -73,6 +83,33 @@ function collectGroups(text: string, first: BracketMatch): { groups: ValueGroup[
   return { groups, rest: text.slice(position) };
 }
 
+// 区切りが1種類のときだけ読む。"100,000・2・3" は 3桁区切りのカンマかもしれないので読まない
+function hasSingleSeparatorKind(values: string): boolean {
+  return new Set(values.match(/[,・、]/g)).size === 1;
+}
+
+function parseBareValues(body: string): { station: string; group: ValueGroup; extras: DepthValue[] } | null {
+  const match = BARE_VALUES.exec(body);
+  if (!match || !hasSingleSeparatorKind(match[2]!)) return null;
+  return { station: match[1]!, group: { bracket: null, values: parseValues(match[2]!) }, extras: parseExtras(match[3]!) };
+}
+
+export interface UnreadableLine {
+  station: string | null;
+  time: string | null;
+}
+
+// どの形でも読めないがデータらしい行（数字の並び・括弧の中の数字・3桁以上の数）。捨てずに要確認にするために使う。
+// 文（。を含む）と年（2025年）は数えない。地点は先頭の数字・括弧より前の文字。
+export function parseUnreadableLine(line: string): UnreadableLine | null {
+  if (line.includes("。")) return null;
+  const withoutYears = line.replace(YEAR, "");
+  if (!DATA_LIKE.some((pattern) => pattern.test(withoutYears))) return null;
+  const [, , time, body = ""] = LINE_HEAD.exec(line) ?? [];
+  const station = UNREADABLE_STATION.exec(body)?.[0].trim() ?? "";
+  return { station: station === "" ? null : station, time: time ?? null };
+}
+
 export function parseDataLine(line: string): DataLine | null {
   const head = LINE_HEAD.exec(line);
   const [, arrow, time, body = ""] = head ?? [];
@@ -84,6 +121,8 @@ export function parseDataLine(line: string): DataLine | null {
     const { groups, rest } = collectGroups(body, first);
     return { kind: "values", trend, time: time ?? null, station, groups, extras: parseExtras(rest) };
   }
+  const bare = parseBareValues(body);
+  if (bare) return { kind: "values", trend, time: time ?? null, station: bare.station, groups: [bare.group], extras: bare.extras };
   const specOnly = SPEC_ONLY.exec(body);
   if (specOnly) {
     // "薄井 イワシヘタ 0m-1900" のように括弧が無く深さ付きの値だけの行

@@ -5,6 +5,7 @@ describe("parseCount", () => {
   it("整数を読む", () => expect(parseCount("1500")).toBe(1500));
   it("範囲は上限を採用する", () => expect(parseCount("20000~50000")).toBe(50000));
   it("数でなければ null", () => expect(parseCount("2400.75")).toBeNull());
+  it("「以上」は下限の数として読む", () => expect(parseCount("50000以上")).toBe(50000));
 });
 
 describe("parseValues", () => {

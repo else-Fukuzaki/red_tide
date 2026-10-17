@@ -1,7 +1,15 @@
 import type { Category, Depth, DepthValue, Observation, ParsedEntry, Species } from "../types";
 import { parseCategoryHeading, parseDepthDeclaration, parseSpeciesDeclaration, type SpeciesDeclaration } from "./declarations";
 import { extractBody } from "./extractBody";
-import { parseContinuation, parseDataLine, parseTimeLine, type DataLine, type ValueGroup } from "./lines";
+import {
+  parseContinuation,
+  parseDataLine,
+  parseTimeLine,
+  parseUnreadableLine,
+  type DataLine,
+  type UnreadableLine,
+  type ValueGroup,
+} from "./lines";
 import { normalizeLine, normalizeStation } from "./normalize";
 import { assignDepths, mergeDepths } from "./values";
 
@@ -68,7 +76,7 @@ function resolveGroup(group: ValueGroup, declared: Depth[] | null, extras: Depth
 
 function buildObservation(
   context: LineContext,
-  fields: { station: string; time: string | null; trend: Observation["trend"]; species: Species | null; result: RecordResult },
+  fields: { station: string | null; time: string | null; trend: Observation["trend"]; species: Species | null; result: RecordResult },
 ): Observation {
   const { state, options, raw, date } = context;
   const { result } = fields;
@@ -77,7 +85,7 @@ function buildObservation(
   return {
     date,
     time: fields.time,
-    station: normalizeStation(fields.station, options.stationReplacements ?? []),
+    station: fields.station === null ? null : normalizeStation(fields.station, options.stationReplacements ?? []),
     category: state.category,
     species: fields.species ?? "unknown",
     depths: ok ? result.depths : [],
@@ -105,6 +113,13 @@ function observationsFromDataLine(context: LineContext, line: DataLine): Observa
     const result = resolveGroup(group, state.depths, i === 0 ? line.extras : []);
     return result ? [buildObservation(context, { ...common, species: speciesFor(state.species, group.bracket), result })] : [];
   });
+}
+
+// 読めない行は捨てずに要確認として残す（元テキストは raw に入る）
+function observationFromUnreadableLine(context: LineContext, line: UnreadableLine): Observation {
+  const result: RecordResult = { ok: false, reason: "読めない行" };
+  const species = speciesFor(context.state.species, null);
+  return buildObservation(context, { station: line.station, time: line.time ?? context.state.time, trend: null, species, result });
 }
 
 // "20m - 2" のような続きの行は直前のレコードの深さに足す
@@ -147,7 +162,10 @@ function step(state: ParseState, raw: string, date: string, options: ParseOption
     const added = observationsFromDataLine({ raw, date, options, state }, dataLine);
     return { ...state, started: true, observations: [...state.observations, ...added] };
   }
-  return state.started ? state : { ...state, comment: [...state.comment, raw] };
+  if (!state.started) return { ...state, comment: [...state.comment, raw] };
+  const unreadable = parseUnreadableLine(line);
+  if (!unreadable) return state; // 構造行の後の普通の文章（"※水研との合同調査"）は捨てる
+  return { ...state, observations: [...state.observations, observationFromUnreadableLine({ raw, date, options, state }, unreadable)] };
 }
 
 // 記事 HTML 1件を観測レコードに変換する。記事の形でなければ null。

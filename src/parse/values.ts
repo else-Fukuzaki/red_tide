@@ -19,17 +19,19 @@ const DEFAULT_DEPTHS_BY_COUNT: Readonly<Record<number, readonly Depth[]>> = {
 };
 
 const SEPARATORS = /[,・、]/;
-const COUNT = /^(\d+)(?:~(\d+))?$/;
-const DEPTH_SPEC = /^濃?(\d+(?:\.\d+)?)m\s*-\s*(\d+(?:~\d+)?)$/i;
-const BOTTOM_SPEC = /^(?:b|bottom|底)\s*-\s*(\d+(?:~\d+)?)$/i;
-const EXTRA_SPEC = /濃?(\d+(?:\.\d+)?)m\s*-\s*(\d+(?:~\d+)?)/gi;
+// 細胞数1つ。"20000~50000" の範囲と "50000以上" の下限も1つの数として読む
+const COUNT_TEXT = String.raw`\d+(?:~\d+)?(?:以上)?`;
+const COUNT = /^(\d+)(?:~(\d+))?(?:以上)?$/;
+const DEPTH_SPEC = new RegExp(String.raw`^濃?(\d+(?:\.\d+)?)m\s*-\s*(${COUNT_TEXT})$`, "i");
+const BOTTOM_SPEC = new RegExp(String.raw`^(?:b|bottom|底)\s*-\s*(${COUNT_TEXT})$`, "i");
+const EXTRA_SPEC = new RegExp(String.raw`濃?(\d+(?:\.\d+)?)m\s*-\s*(${COUNT_TEXT})`, "gi");
 
 type Element =
   | { kind: "value"; value: number | null }
   | { kind: "depth"; entry: DepthValue }
   | { kind: "invalid"; text: string };
 
-// "20000~50000" のような範囲は上限を採用する（安全側）
+// "20000~50000" のような範囲は上限を採用する（安全側）。"50000以上" は下限の 50000（それしか分からない）
 export function parseCount(text: string): number | null {
   const match = COUNT.exec(text);
   if (!match) return null;

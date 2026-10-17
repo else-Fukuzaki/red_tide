@@ -27,6 +27,8 @@ function find(observations: Observation[], station: string, time?: string): Obse
 describe.each([
   [7, { ok: 80 }, { "offshore/chattonella": 12, "fisher/chattonella": 68 }],
   [30, { needs_review: 6 }, { "unknown/cochlodinium": 4, "unknown/karenia": 2 }],
+  // 32: 括弧なしの値（"12:15 小伊唐東 10000・6000・2500・900"）。"0・2・500?※再度…" は読めない行として要確認
+  [32, { ok: 49, needs_review: 1 }, { "offshore/karenia": 10, "fisher/karenia": 40 }],
   [40, { ok: 76, needs_review: 3 }, { "offshore/karenia": 21, "fisher/karenia": 58 }],
   // 100: 楠浦湾のシャトネラ (2,4,6,1,2) は8層の宣言の先頭5層とみなして ok（深さの推定）
   [100, { ok: 47, needs_review: 4 }, { "offshore/chattonella": 9, "offshore/karenia": 2, "fisher/chattonella": 40 }],
@@ -180,7 +182,91 @@ describe("parseEntry の中身", () => {
     expect(parsed.comment[0]).toBe("本日も漁業者検鏡と沖合調査を実施。");
   });
 
+  it("32: 括弧なしの値を宣言した深さの順に読む", () => {
+    const { observations } = parseFixture(32);
+    const station = find(observations, "小伊唐東", "12:15");
+
+    expect(station).toMatchObject({ status: "ok", category: "offshore", species: "karenia", depthsAssumed: false });
+    expect(station.depths).toEqual([
+      { depth: 0, value: 10000 },
+      { depth: 2, value: 6000 },
+      { depth: 5, value: 2500 },
+      { depth: 10, value: 900 },
+    ]);
+    expect(find(observations, "伊唐エビス前")).toMatchObject({ time: "10:30", category: "fisher" });
+    expect(find(observations, "伊唐エビス前").depths).toEqual([
+      { depth: 0, value: 1 },
+      { depth: 5, value: 152 },
+      { depth: 10, value: 180 },
+    ]);
+  });
+
+  it("32: 数字を含むのに読めない行は捨てずに要確認として残す", () => {
+    expect(find(parseFixture(32).observations, "脇崎湾奥")).toMatchObject({
+      status: "needs_review",
+      reviewReason: "読めない行",
+      time: "10:30",
+      category: "fisher",
+      species: "karenia",
+      depths: [],
+      raw: "脇崎　　湾奥　　　0・2・500？※再度、船上検鏡実施",
+    });
+  });
+
   it("記事の形でなければ null", () => {
     expect(parseEntry("<html></html>", { entryNo: 1, sourceUrl: "x" })).toBeNull();
+  });
+});
+
+function entryHtml(lines: string[]): string {
+  return `<p class="entry_date">2026/07/01</p><h2>7/1 赤潮調査情報</h2>${lines.map((l) => `<div>${l}</div>`).join("")}<div class="fc2_footer"></div>`;
+}
+
+function parseLines(lines: string[]) {
+  const parsed = parseEntry(entryHtml(lines), { entryNo: 1, sourceUrl: "x" });
+  if (!parsed) throw new Error("解析できない");
+  return parsed;
+}
+
+describe("読めない行", () => {
+  it("構造行の後の数字を含む読めない行は要確認として残す（地点は先頭の文字）", () => {
+    const { observations, comment } = parseLines([
+      "本日も検鏡を実施（12000細胞）",
+      "有害種：シャットネラ",
+      "0・2・5・10ｍ",
+      "11:00",
+      "御所浦湾奥0m-30,000",
+      "1m-100,000",
+      "(82,86,31)〔800,2500,300〕",
+    ]);
+
+    expect(comment).toEqual(["本日も検鏡を実施（12000細胞）"]);
+    expect(observations.map((o) => [o.station, o.status, o.reviewReason, o.time, o.species, o.depths])).toEqual([
+      ["御所浦湾奥", "needs_review", "読めない行", "11:00", "chattonella", []],
+      [null, "needs_review", "読めない行", "11:00", "chattonella", []],
+      [null, "needs_review", "読めない行", "11:00", "chattonella", []],
+    ]);
+    expect(observations[1]?.raw).toBe("1m-100,000");
+  });
+
+  it("構造行の後でも普通の文章は捨てる（レコードにもコメントにもしない）", () => {
+    const { observations } = parseLines([
+      "有害種：シャットネラ",
+      "※水研との合同調査",
+      "明日も検鏡を実施。",
+      "伊唐エビス前でコクロディニウムが1mで最大228細胞確認された。",
+      "7月20日 沖合検鏡",
+      "8月12日(火)",
+      "2025年の調査",
+    ]);
+
+    expect(observations).toEqual([]);
+  });
+
+  it("「以上」の付いた値は下限の数として読む", () => {
+    const { observations } = parseLines(["0,2,5,10m", "↑12:00 湯ノ口沖(50000以上,30000,8500,3000)"]);
+
+    expect(observations[0]).toMatchObject({ station: "湯ノ口沖", status: "ok", trend: "up" });
+    expect(observations[0]?.depths.map((d) => d.value)).toEqual([50000, 30000, 8500, 3000]);
   });
 });
