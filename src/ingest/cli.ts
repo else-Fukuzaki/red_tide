@@ -3,6 +3,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { loadStationsConfig, loadThresholds } from "../config";
 import { runIngest } from "./run";
 
+const REQUEST_TIMEOUT_MS = 30_000; // 応答のないリクエストで止まらないようにする
 const root = process.cwd();
 const log = (message: string): void => {
   process.stdout.write(`${message}\n`);
@@ -14,7 +15,7 @@ try {
     loadStationsConfig(join(root, "config/stations.json")),
   ]);
   const result = await runIngest({
-    fetchFn: fetch,
+    fetchFn: (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }),
     dataDir: join(root, "data"),
     thresholds,
     stationReplacements: stations.replacements,

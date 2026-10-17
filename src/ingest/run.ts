@@ -28,38 +28,71 @@ function parse(html: string, entryNo: number, deps: IngestDeps): ParsedEntry | n
   return parseEntry(html, { entryNo, sourceUrl: entryUrl(entryNo), stationReplacements: deps.stationReplacements });
 }
 
-// 1件取得して保存する。保存しなかった理由があれば失敗メッセージを返す。
-async function fetchOne(entryNo: number, isRecent: boolean, deps: IngestDeps, paths: DataPaths): Promise<"saved" | "deleted" | string> {
+type FetchOutcome =
+  | { kind: "saved" }
+  | { kind: "deleted" }
+  // stop: true なら以降の対象は取得せず、次回の実行でやり直す
+  | { kind: "failed"; message: string; stop: boolean };
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// 1件取得して保存する。保存しなかった理由があれば failed を返す。
+async function fetchOne(entryNo: number, isRecent: boolean, deps: IngestDeps, paths: DataPaths): Promise<FetchOutcome> {
   const fetched = await fetchEntry(entryNo, deps.fetchFn);
-  if (fetched.kind === "deleted") return "deleted";
+  if (fetched.kind === "deleted") return { kind: "deleted" };
   const parsed = parse(fetched.html, entryNo, deps);
-  if (!parsed) return `blog-entry-${entryNo}: 記事の形をしていない（保存しない）`;
+  // 記事でないページを飛ばして後続を保存すると、この記事は再取得されなくなるので止める
+  if (!parsed) return { kind: "failed", message: `blog-entry-${entryNo}: 記事の形をしていない（保存しない）`, stop: true };
   if (isRecent && isSuspiciousEntry(parsed)) {
-    return `blog-entry-${entryNo}: 本文はあるのに観測を1件も読めない（保存せず前回のまま）`;
+    // 最新3件は毎回取り直すので、記録だけして続ける
+    return { kind: "failed", message: `blog-entry-${entryNo}: 本文はあるのに観測を1件も読めない（保存せず前回のまま）`, stop: false };
   }
   await writeRaw(paths.rawDir, entryNo, fetched.html);
-  return "saved";
+  return { kind: "saved" };
+}
+
+async function fetchOneSafely(entryNo: number, isRecent: boolean, deps: IngestDeps, paths: DataPaths): Promise<FetchOutcome> {
+  try {
+    return await fetchOne(entryNo, isRecent, deps, paths);
+  } catch (error: unknown) {
+    return { kind: "failed", message: `blog-entry-${entryNo}: ${errorMessage(error)}`, stop: true };
+  }
 }
 
 async function fetchTargets(targets: number[], latest: number, deps: IngestDeps, paths: DataPaths): Promise<IngestResult> {
   let result: IngestResult = { fetched: [], deleted: [], failures: [] };
   for (const [i, entryNo] of targets.entries()) {
+    // 待つのは最初の1件を除く 対象数 - 1 回
     if (i > 0) await deps.sleep(REQUEST_INTERVAL_MS);
-    const outcome = await fetchOne(entryNo, entryNo > latest - RECENT_COUNT, deps, paths);
-    if (outcome === "saved") result = { ...result, fetched: [...result.fetched, entryNo] };
-    else if (outcome === "deleted") result = { ...result, deleted: [...result.deleted, entryNo] };
-    else result = { ...result, failures: [...result.failures, outcome] };
+    const outcome = await fetchOneSafely(entryNo, entryNo > latest - RECENT_COUNT, deps, paths);
+    if (outcome.kind === "saved") {
+      result = { ...result, fetched: [...result.fetched, entryNo] };
+    } else if (outcome.kind === "deleted") {
+      result = { ...result, deleted: [...result.deleted, entryNo] };
+    } else {
+      deps.log(outcome.message);
+      result = { ...result, failures: [...result.failures, outcome.message] };
+      if (outcome.stop) break;
+    }
   }
   return result;
 }
 
-// 保存済みの全記事を解析し直して日別ファイルと索引を作り直す（冪等）
-async function rebuild(paths: DataPaths, deps: IngestDeps): Promise<void> {
+// 保存済みの全記事を解析し直して日別ファイルと索引を作り直す（冪等）。解析できなかった記事の失敗を返す。
+async function rebuild(paths: DataPaths, deps: IngestDeps): Promise<string[]> {
   const entryNos = await listRawEntryNos(paths.rawDir);
-  const parsed = await Promise.all(entryNos.map(async (no) => parse(await readRaw(paths.rawDir, no), no, deps)));
-  const days = buildDayFiles(parsed.filter((e): e is ParsedEntry => e !== null), deps.thresholds);
+  const parsed = await Promise.all(entryNos.map(async (no) => ({ no, entry: parse(await readRaw(paths.rawDir, no), no, deps) })));
+  const failures = parsed.filter((p) => p.entry === null).map((p) => `blog-entry-${p.no}: 保存済みの HTML を解析できない`);
+  failures.forEach((message) => deps.log(message));
+  const days = buildDayFiles(
+    parsed.map((p) => p.entry).filter((e): e is ParsedEntry => e !== null),
+    deps.thresholds,
+  );
   await writeOutputs(paths, days, buildIndex(days, deps.now().toISOString()));
   deps.log(`解析 ${entryNos.length} 記事 → ${days.length} 日分`);
+  return failures;
 }
 
 export async function runIngest(deps: IngestDeps): Promise<IngestResult> {
@@ -68,6 +101,7 @@ export async function runIngest(deps: IngestDeps): Promise<IngestResult> {
   const targets = planTargets(await listRawEntryNos(paths.rawDir), latest);
   deps.log(`最新の記事 ${latest}、取得 ${targets.length} 件`);
   const result = await fetchTargets(targets, latest, deps, paths);
-  await rebuild(paths, deps);
-  return result;
+  // 取得が途中で止まっても、保存済みの記事から必ず作り直す
+  const rebuildFailures = await rebuild(paths, deps);
+  return { ...result, failures: [...result.failures, ...rebuildFailures] };
 }

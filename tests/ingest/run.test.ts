@@ -63,6 +63,7 @@ describe("runIngest", () => {
     const result = await runIngest(options);
 
     expect(result).toEqual({ fetched: [280, 281], deleted: [279], failures: [] });
+    // sleep は 取得対象数 - 1 回（最初の1件の前は待たない）。対象は 279〜281 の3件
     expect(options.sleep).toHaveBeenCalledTimes(2);
     expect(options.sleep).toHaveBeenCalledWith(1000);
     expect(await readRaw(rawDir, 280)).toBe(loadFixture("entry-280.html"));
@@ -95,12 +96,17 @@ describe("runIngest", () => {
     expect(await readRaw(rawDir, 281)).toBe(loadFixture("entry-281.html"));
   });
 
-  it("記事の形でない HTML は保存せず失敗", async () => {
+  it("記事の形でない HTML は保存せず、そこで取得を止めて次回に再取得させる", async () => {
+    const requested: number[] = [];
+    const track = (no: number, make: () => Response) => () => {
+      requested.push(no);
+      return make();
+    };
     const options = deps(
       fakeFetch({
-        279: () => new Response("<html>maintenance</html>", { status: 200 }),
-        280: () => new Response(loadFixture("entry-280.html"), { status: 200 }),
-        281: () => new Response(loadFixture("entry-281.html"), { status: 200 }),
+        279: track(279, () => new Response("<html>maintenance</html>", { status: 200 })),
+        280: track(280, () => new Response(loadFixture("entry-280.html"), { status: 200 })),
+        281: track(281, () => new Response(loadFixture("entry-281.html"), { status: 200 })),
       }),
     );
     await writeRaw(dataPaths(dataDir).rawDir, 278, loadFixture("entry-280.html"));
@@ -108,6 +114,56 @@ describe("runIngest", () => {
     const result = await runIngest(options);
 
     expect(result.failures).toEqual(["blog-entry-279: 記事の形をしていない（保存しない）"]);
-    expect(result.fetched).toEqual([280, 281]);
+    expect(result.fetched).toEqual([]);
+    expect(requested).toEqual([279]);
+    expect(options.log).toHaveBeenCalledWith("blog-entry-279: 記事の形をしていない（保存しない）");
+  });
+
+  it("途中でネットワーク/HTTP エラーになっても、そこで止めて日別ファイルと索引を作り直す", async () => {
+    const requested: number[] = [];
+    const track = (no: number, make: () => Response) => () => {
+      requested.push(no);
+      return make();
+    };
+    const { rawDir, indexFile } = dataPaths(dataDir);
+    await writeRaw(rawDir, 278, loadFixture("entry-280.html"));
+    const options = deps(
+      fakeFetch({
+        279: track(279, () => new Response(loadFixture("entry-280.html"), { status: 200 })),
+        280: track(280, () => new Response("error", { status: 500 })),
+        281: track(281, () => new Response(loadFixture("entry-281.html"), { status: 200 })),
+      }),
+    );
+
+    const result = await runIngest(options);
+
+    expect(result.fetched).toEqual([279]);
+    expect(result.failures).toHaveLength(1);
+    expect(result.failures[0]).toContain("blog-entry-280");
+    expect(result.failures[0]).toContain("HTTP 500");
+    expect(requested).toEqual([279, 280]);
+    const index = JSON.parse(await readFile(indexFile, "utf8")) as IndexFile;
+    expect(index.dates.map((d) => d.date)).toContain("2026-06-21");
+  });
+
+  it("解析できない保存済み HTML は失敗として返してログに残し、実行は最後まで進む", async () => {
+    const { rawDir, indexFile } = dataPaths(dataDir);
+    await writeRaw(rawDir, 278, "<html>broken</html>");
+    const options = deps(
+      fakeFetch({
+        279: () => new Response(loadFixture("entry-280.html"), { status: 200 }),
+        280: () => new Response(loadFixture("entry-280.html"), { status: 200 }),
+        281: () => new Response(loadFixture("entry-281.html"), { status: 200 }),
+      }),
+    );
+
+    const result = await runIngest(options);
+
+    const message = "blog-entry-278: 保存済みの HTML を解析できない";
+    expect(result.failures).toEqual([message]);
+    expect(options.log).toHaveBeenCalledWith(message);
+    expect(result.fetched).toEqual([279, 280, 281]);
+    const index = JSON.parse(await readFile(indexFile, "utf8")) as IndexFile;
+    expect(index.dates.length).toBeGreaterThan(0);
   });
 });
