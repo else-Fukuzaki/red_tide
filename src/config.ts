@@ -28,18 +28,37 @@ export function parseStationsConfig(input: unknown): StationsConfig {
   return stationsSchema.parse(input);
 }
 
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
 async function readJson(path: string): Promise<unknown> {
+  let text: string;
   try {
-    return JSON.parse(await readFile(path, "utf8"));
+    text = await readFile(path, "utf8");
   } catch (error: unknown) {
-    throw new Error(`${path} を読めない: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`${path} を読めない: ${messageOf(error)}`, { cause: error });
+  }
+  try {
+    return JSON.parse(text);
+  } catch (error: unknown) {
+    throw new Error(`${path} が JSON として正しくない: ${messageOf(error)}`, { cause: error });
   }
 }
 
-export async function loadThresholds(path: string): Promise<Thresholds> {
-  return parseThresholds(await readJson(path));
+async function loadValidated<T>(path: string, parse: (input: unknown) => T): Promise<T> {
+  const json = await readJson(path);
+  try {
+    return parse(json);
+  } catch (error: unknown) {
+    throw new Error(`${path} の内容が正しくない: ${messageOf(error)}`, { cause: error });
+  }
 }
 
-export async function loadStationsConfig(path: string): Promise<StationsConfig> {
-  return parseStationsConfig(await readJson(path));
+export function loadThresholds(path: string): Promise<Thresholds> {
+  return loadValidated(path, parseThresholds);
+}
+
+export function loadStationsConfig(path: string): Promise<StationsConfig> {
+  return loadValidated(path, parseStationsConfig);
 }

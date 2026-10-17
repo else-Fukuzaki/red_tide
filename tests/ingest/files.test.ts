@@ -55,4 +55,32 @@ describe("writeOutputs", () => {
       `${JSON.stringify({ generatedAt: "t", latestDate: "2026-06-22", dates: [] }, null, 2)}\n`,
     );
   });
+
+  it("日付の形が正しくなければ何も書かずに失敗する", async () => {
+    const paths = dataPaths(dataDir);
+
+    await expect(
+      writeOutputs(paths, [day("2026-06-22"), day("../evil")], { generatedAt: "t", latestDate: null, dates: [] }),
+    ).rejects.toThrow("日付の形が正しくない: ../evil");
+
+    await expect(readdir(dataDir)).resolves.toEqual([]);
+  });
+
+  it("同じ日のファイルが既にあれば上書きする", async () => {
+    const paths = dataPaths(dataDir);
+    await mkdir(paths.observationsDir, { recursive: true });
+    await writeFile(join(paths.observationsDir, "2026-06-22.json"), '{"old":true}');
+
+    await writeOutputs(paths, [day("2026-06-22")], { generatedAt: "t", latestDate: null, dates: [] });
+
+    expect(JSON.parse(await readFile(join(paths.observationsDir, "2026-06-22.json"), "utf8"))).toEqual(day("2026-06-22"));
+  });
+
+  it("日別ファイルは改行で終わる", async () => {
+    const paths = dataPaths(dataDir);
+
+    await writeOutputs(paths, [day("2026-06-22")], { generatedAt: "t", latestDate: null, dates: [] });
+
+    expect((await readFile(join(paths.observationsDir, "2026-06-22.json"), "utf8")).endsWith("}\n")).toBe(true);
+  });
 });

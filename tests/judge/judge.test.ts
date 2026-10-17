@@ -123,4 +123,40 @@ describe("judgeObservation", () => {
 
     expect(input.depths[0]).toEqual({ depth: 0, value: 50 });
   });
+
+  it("判定する層は設定から読む（judgedDepths が [0] なら 2m は判定しない）", () => {
+    const onlySurface = { ...thresholds, judgedDepths: [0] };
+
+    const judged = judgeObservation(
+      observation({ depths: [{ depth: 2, value: 50 }] }),
+      onlySurface,
+    );
+
+    expect(judged.depths[0]?.level).toBeNull();
+    expect(judged.level).toBeNull();
+  });
+
+  it("値が 0 は欠測ではなく none", () => {
+    const judged = judgeObservation(observation({ depths: [{ depth: 0, value: 0 }] }), thresholds);
+
+    expect(judged.depths[0]?.level).toBe("none");
+    expect(judged.level).toBe("none");
+  });
+
+  it("要確認のレコードは値があっても全層で level null", () => {
+    const judged = judgeObservation(
+      observation({
+        status: "needs_review",
+        reviewReason: "読めない",
+        depths: [
+          { depth: 0, value: 50 },
+          { depth: 2, value: 50 },
+        ],
+      }),
+      thresholds,
+    );
+
+    expect(judged.depths.map((d) => d.level)).toEqual([null, null]);
+    expect(judged.level).toBeNull();
+  });
 });

@@ -9,6 +9,7 @@ export interface DataPaths {
 }
 
 const RAW_FILE = /^entry-(\d+)\.html$/;
+const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_FILE = /^\d{4}-\d{2}-\d{2}\.json$/;
 
 export function dataPaths(dataDir: string): DataPaths {
@@ -59,12 +60,14 @@ async function writeJson(path: string, data: unknown): Promise<void> {
   await writeFile(path, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
-// 日別ファイルは毎回すべて作り直す。raw から消えた日のファイルは削除する。
+// 日別ファイルは毎回すべて作り直す。先に新しいファイルを書き、そのあと raw から消えた日のファイルを削除する。
 export async function writeOutputs(paths: DataPaths, days: readonly DayFile[], index: IndexFile): Promise<void> {
+  const invalid = days.find((d) => !DATE_FORMAT.test(d.date));
+  if (invalid) throw new Error(`日付の形が正しくない: ${invalid.date}`);
   await mkdir(paths.observationsDir, { recursive: true });
+  await Promise.all(days.map((d) => writeJson(join(paths.observationsDir, `${d.date}.json`), d)));
   const keep = new Set(days.map((d) => `${d.date}.json`));
   const stale = (await listFiles(paths.observationsDir)).filter((name) => DAY_FILE.test(name) && !keep.has(name));
   await Promise.all(stale.map((name) => rm(join(paths.observationsDir, name))));
-  await Promise.all(days.map((d) => writeJson(join(paths.observationsDir, `${d.date}.json`), d)));
   await writeJson(paths.indexFile, index);
 }

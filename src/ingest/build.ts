@@ -36,6 +36,6 @@ export function buildDayFiles(entries: readonly ParsedEntry[], thresholds: Thres
 }
 
 export function buildIndex(days: readonly DayFile[], generatedAt: string): IndexFile {
-  const dates = days.map((d) => d.summary).sort((a, b) => b.date.localeCompare(a.date));
+  const dates = days.map((d) => d.summary).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   return { generatedAt, latestDate: dates[0]?.date ?? null, dates };
 }

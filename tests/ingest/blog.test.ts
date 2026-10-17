@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { entryUrl, fetchEntry, fetchLatestEntryNo, latestEntryNoFromRss, planTargets, type FetchLike } from "../../src/ingest/blog";
+import { BLOG_BASE_URL, entryUrl, fetchEntry, fetchLatestEntryNo, latestEntryNoFromRss, planTargets, type FetchLike } from "../../src/ingest/blog";
 import { loadFixture } from "../helpers";
 
 function fakeFetch(responses: Record<string, () => Response>): FetchLike {
@@ -18,9 +18,25 @@ describe("latestEntryNoFromRss", () => {
   it("記事が無ければ null", () => {
     expect(latestEntryNoFromRss("<rss></rss>")).toBeNull();
   });
+
+  it("他のブログへのリンクは数えない", () => {
+    const xml = `<link>${entryUrl(10)}</link><link>https://example.com/blog-entry-999.html</link><link>https://kanriakashiwoXblog.fc2.com/blog-entry-998.html</link>`;
+
+    expect(latestEntryNoFromRss(xml)).toBe(10);
+  });
+
+  it("安全な整数でない番号は無視する", () => {
+    const xml = `<link>${entryUrl(10)}</link><link>${BLOG_BASE_URL}/blog-entry-99999999999999999999.html</link>`;
+
+    expect(latestEntryNoFromRss(xml)).toBe(10);
+  });
 });
 
 describe("planTargets", () => {
+  it("保存済みが空なら 1 から最新まで（最新2件）", () => {
+    expect(planTargets([], 2)).toEqual([1, 2]);
+  });
+
   it("初回は 1 から最新まで", () => {
     expect(planTargets([], 5)).toEqual([1, 2, 3, 4, 5]);
   });
@@ -49,6 +65,14 @@ describe("fetchEntry", () => {
     });
 
     await expect(fetchEntry(69, fetchFn)).resolves.toEqual({ kind: "deleted" });
+  });
+
+  it("エラーページ以外への 302 は失敗し、転送先を含む", async () => {
+    const fetchFn = fakeFetch({
+      [entryUrl(6)]: () => new Response(null, { status: 302, headers: { location: "https://example.com/moved" } }),
+    });
+
+    await expect(fetchEntry(6, fetchFn)).rejects.toThrow("https://example.com/moved");
   });
 
   it("それ以外の状態コードは失敗", async () => {

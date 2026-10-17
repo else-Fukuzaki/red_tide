@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { loadStationsConfig, loadThresholds, parseStationsConfig, parseThresholds } from "../src/config";
 
 const valid = {
@@ -55,5 +58,45 @@ describe("ファイルからの読み込み", () => {
 
   it("ファイルが無ければパスを含むエラー", async () => {
     await expect(loadThresholds("config/none.json")).rejects.toThrow("config/none.json を読めない");
+  });
+
+  describe("壊れたファイル", () => {
+    let dir = "";
+
+    beforeEach(async () => {
+      dir = await mkdtemp(join(tmpdir(), "red-tide-config-"));
+    });
+
+    afterEach(async () => {
+      await rm(dir, { recursive: true, force: true });
+    });
+
+    it("JSON として壊れていればパスと原因を含むエラー", async () => {
+      const path = join(dir, "broken.json");
+      await writeFile(path, "{ not json", "utf8");
+
+      const error = await loadThresholds(path).catch((e: unknown) => e);
+
+      expect(error).toBeInstanceOf(Error);
+      expect((error as Error).message).toContain(`${path} が JSON として正しくない`);
+      expect((error as Error).cause).toBeInstanceOf(SyntaxError);
+    });
+
+    it("形が正しくない設定はパスを含むエラー（閾値）", async () => {
+      const path = join(dir, "thresholds.json");
+      await writeFile(path, JSON.stringify({ ...valid, judgedDepths: [] }), "utf8");
+
+      const error = await loadThresholds(path).catch((e: unknown) => e);
+
+      expect((error as Error).message).toContain(`${path} の内容が正しくない`);
+      expect((error as Error).cause).toBeDefined();
+    });
+
+    it("形が正しくない設定はパスを含むエラー（観測点）", async () => {
+      const path = join(dir, "stations.json");
+      await writeFile(path, JSON.stringify({ replacements: [["", "x"]], stations: [] }), "utf8");
+
+      await expect(loadStationsConfig(path)).rejects.toThrow(`${path} の内容が正しくない`);
+    });
   });
 });

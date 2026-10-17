@@ -5,6 +5,7 @@ export const BLOG_BASE_URL = "https://kanriakashiwo.blog.fc2.com";
 const RSS_URL = `${BLOG_BASE_URL}/?xml`;
 const USER_AGENT = "Mozilla/5.0";
 const REFETCH_LATEST_COUNT = 3; // 記事は日中に更新されるので最新数件は毎回取り直す
+const OWN_ENTRY_LINK = new RegExp(`${BLOG_BASE_URL.replace(/\./g, "\\.")}/blog-entry-(\\d+)\\.html`, "g");
 const DELETED_REDIRECT = /^https:\/\/error\.fc2\.com\//;
 
 export function entryUrl(entryNo: number): string {
@@ -12,8 +13,8 @@ export function entryUrl(entryNo: number): string {
 }
 
 export function latestEntryNoFromRss(xml: string): number | null {
-  const numbers = [...xml.matchAll(/blog-entry-(\d+)\.html/g)].map((match) => Number(match[1]));
-  return numbers.length > 0 ? Math.max(...numbers) : null;
+  const numbers = [...xml.matchAll(OWN_ENTRY_LINK)].map((match) => Number(match[1])).filter(Number.isSafeInteger);
+  return numbers.reduce<number | null>((max, no) => (max === null || no > max ? no : max), null);
 }
 
 function range(from: number, to: number): number[] {
@@ -21,7 +22,7 @@ function range(from: number, to: number): number[] {
 }
 
 export function planTargets(savedEntryNos: readonly number[], latestEntryNo: number): number[] {
-  const savedMax = savedEntryNos.length > 0 ? Math.max(...savedEntryNos) : 0;
+  const savedMax = savedEntryNos.reduce((max, no) => Math.max(max, no), 0);
   const refetchFrom = Math.max(1, latestEntryNo - REFETCH_LATEST_COUNT + 1);
   const targets = new Set([...range(savedMax + 1, latestEntryNo), ...range(refetchFrom, latestEntryNo)]);
   return [...targets].sort((a, b) => a - b);
@@ -31,7 +32,7 @@ async function request(url: string, fetchFn: FetchLike): Promise<Response> {
   try {
     return await fetchFn(url, { redirect: "manual", headers: { "User-Agent": USER_AGENT } });
   } catch (error: unknown) {
-    throw new Error(`${url} に接続できない: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`${url} に接続できない: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }
 }
 
