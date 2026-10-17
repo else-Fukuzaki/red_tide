@@ -15,6 +15,9 @@ export interface IngestDeps {
   log: (message: string) => void;
 }
 
+// 保存済みの記事から作り直すだけなら取得まわりは要らない
+export type RebuildDeps = Pick<IngestDeps, "dataDir" | "thresholds" | "stationReplacements" | "now" | "log">;
+
 export interface IngestResult {
   fetched: number[];
   deleted: number[];
@@ -24,7 +27,7 @@ export interface IngestResult {
 const REQUEST_INTERVAL_MS = 1000; // ブログに負担をかけないよう1秒に1件
 const RECENT_COUNT = 3;
 
-function parse(html: string, entryNo: number, deps: IngestDeps): ParsedEntry | null {
+function parse(html: string, entryNo: number, deps: Pick<IngestDeps, "stationReplacements">): ParsedEntry | null {
   return parseEntry(html, { entryNo, sourceUrl: entryUrl(entryNo), stationReplacements: deps.stationReplacements });
 }
 
@@ -80,8 +83,10 @@ async function fetchTargets(targets: number[], latest: number, deps: IngestDeps,
   return result;
 }
 
-// 保存済みの全記事を解析し直して日別ファイルと索引を作り直す（冪等）。解析できなかった記事の失敗を返す。
-async function rebuild(paths: DataPaths, deps: IngestDeps): Promise<string[]> {
+// 保存済みの全記事を解析し直して日別ファイルと索引を作り直す（冪等・ネットワークを使わない）。
+// 解析できなかった記事の失敗を返す。
+export async function rebuildOutputs(deps: RebuildDeps): Promise<string[]> {
+  const paths = dataPaths(deps.dataDir);
   const entryNos = await listRawEntryNos(paths.rawDir);
   const parsed = await Promise.all(entryNos.map(async (no) => ({ no, entry: parse(await readRaw(paths.rawDir, no), no, deps) })));
   const failures = parsed.filter((p) => p.entry === null).map((p) => `blog-entry-${p.no}: 保存済みの HTML を解析できない`);
@@ -102,6 +107,6 @@ export async function runIngest(deps: IngestDeps): Promise<IngestResult> {
   deps.log(`最新の記事 ${latest}、取得 ${targets.length} 件`);
   const result = await fetchTargets(targets, latest, deps, paths);
   // 取得が途中で止まっても、保存済みの記事から必ず作り直す
-  const rebuildFailures = await rebuild(paths, deps);
+  const rebuildFailures = await rebuildOutputs(deps);
   return { ...result, failures: [...result.failures, ...rebuildFailures] };
 }

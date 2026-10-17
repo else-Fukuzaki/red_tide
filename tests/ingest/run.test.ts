@@ -1,11 +1,11 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { loadThresholds } from "../../src/config";
 import { entryUrl, type FetchLike } from "../../src/ingest/blog";
 import { dataPaths, readRaw, writeRaw } from "../../src/ingest/files";
-import { runIngest, type IngestDeps } from "../../src/ingest/run";
+import { rebuildOutputs, runIngest, type IngestDeps } from "../../src/ingest/run";
 import type { IndexFile } from "../../src/types";
 import { loadFixture } from "../helpers";
 
@@ -165,5 +165,41 @@ describe("runIngest", () => {
     expect(result.fetched).toEqual([279, 280, 281]);
     const index = JSON.parse(await readFile(indexFile, "utf8")) as IndexFile;
     expect(index.dates.length).toBeGreaterThan(0);
+  });
+});
+
+describe("rebuildOutputs", () => {
+  it("取得せずに保存済みの記事だけから日別ファイルと索引を作り直し、解析できない記事を失敗として返す", async () => {
+    const { rawDir, observationsDir, indexFile } = dataPaths(dataDir);
+    await writeRaw(rawDir, 278, "<html>broken</html>");
+    await writeRaw(rawDir, 280, loadFixture("entry-280.html"));
+    await writeRaw(rawDir, 281, loadFixture("entry-281.html"));
+    const log = vi.fn();
+
+    const failures = await rebuildOutputs({
+      dataDir,
+      thresholds,
+      stationReplacements: [["幤", "幣"]],
+      now: () => new Date("2026-10-17T10:00:00.000Z"),
+      log,
+    });
+
+    expect(failures).toEqual(["blog-entry-278: 保存済みの HTML を解析できない"]);
+    expect(log).toHaveBeenCalledWith("blog-entry-278: 保存済みの HTML を解析できない");
+    expect((await readdir(observationsDir)).sort()).toEqual(["2026-06-21.json", "2026-06-22.json"]);
+    const index = JSON.parse(await readFile(indexFile, "utf8")) as IndexFile;
+    expect(index).toMatchObject({ generatedAt: "2026-10-17T10:00:00.000Z", latestDate: "2026-06-22" });
+    expect(index.dates.map((d) => [d.date, d.recordCount, d.reviewCount])).toEqual([
+      ["2026-06-22", 47, 0],
+      ["2026-06-21", 40, 4],
+    ]);
+  });
+
+  it("保存済みの記事が無ければ空の索引を作る", async () => {
+    const failures = await rebuildOutputs({ dataDir, thresholds, stationReplacements: [], now: () => new Date(0), log: vi.fn() });
+
+    expect(failures).toEqual([]);
+    const index = JSON.parse(await readFile(dataPaths(dataDir).indexFile, "utf8")) as IndexFile;
+    expect(index).toEqual({ generatedAt: "1970-01-01T00:00:00.000Z", latestDate: null, dates: [] });
   });
 });

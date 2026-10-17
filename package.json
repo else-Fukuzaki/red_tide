@@ -8,6 +8,7 @@
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "ingest": "tsx src/ingest/cli.ts",
+    "rebuild": "tsx scripts/rebuild.ts",
     "corpus:report": "tsx scripts/corpus-report.ts",
     "corpus:check": "tsx scripts/corpus-report.ts --check"
   },
