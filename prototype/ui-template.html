@@ -1,0 +1,439 @@
+<title>長島 赤潮情報</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* Layout: スマホ縦の1カラム。上に日付の帯、下にタブ。海図の淡い青灰を地にし、色は危険度だけに使う */
+:root {
+  --bg: #eef3f4;
+  --surface: #ffffff;
+  --ink: #13252c;
+  --muted: #5a6c73;
+  --line: #d4dfe2;
+  --accent: #0d6c80;
+  --lv-warning: #cf3a2b;
+  --lv-advisory: #d4920f;
+  --lv-none: #2c8a68;
+  --lv-na: #a3afb3;
+  --on-level: #ffffff;
+  --map-filter: none;
+  --shadow: 0 1px 2px rgba(19, 37, 44, 0.08), 0 4px 16px rgba(19, 37, 44, 0.06);
+  --font-display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d171b; --surface: #15232a; --ink: #e2ebee; --muted: #93a6ad; --line: #26373e; --accent: #5ab8cc;
+    --lv-warning: #f0604f; --lv-advisory: #f1b13b; --lv-none: #4cb48d; --lv-na: #5d6d73; --on-level: #0d171b;
+    --map-filter: invert(0.9) hue-rotate(180deg) saturate(0.55) brightness(0.95);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d171b; --surface: #15232a; --ink: #e2ebee; --muted: #93a6ad; --line: #26373e; --accent: #5ab8cc;
+  --lv-warning: #f0604f; --lv-advisory: #f1b13b; --lv-none: #4cb48d; --lv-na: #5d6d73; --on-level: #0d171b;
+  --map-filter: invert(0.9) hue-rotate(180deg) saturate(0.55) brightness(0.95);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* 上の帯 */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
+.brand small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 11px; color: var(--muted); letter-spacing: 0; }
+.datebar { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.datebar button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.datebar button:disabled { opacity: 0.35; cursor: default; }
+.datebar output { min-width: 92px; text-align: center; font-weight: 700; font-size: 15px; }
+.proto { background: var(--bg); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.proto .wrap { padding-block: 6px; }
+
+main { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.screen { display: flex; flex-direction: column; gap: 16px; padding-block: 16px; }
+h2 { font-family: var(--font-display); font-size: 18px; margin: 0; text-wrap: balance; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+
+/* 今日の状況 */
+.verdict { border-radius: 14px; padding: 16px; color: var(--on-level); background: var(--lv-na); display: grid; gap: 4px; box-shadow: var(--shadow); }
+.verdict[data-level="warning"] { background: var(--lv-warning); }
+.verdict[data-level="advisory"] { background: var(--lv-advisory); }
+.verdict[data-level="none"] { background: var(--lv-none); }
+.verdict .label { font-size: 12px; letter-spacing: 0.08em; opacity: 0.9; }
+.verdict .big { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.2; }
+.counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.count { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.count b { display: block; font-size: 22px; line-height: 1.2; }
+.count span { font-size: 12px; color: var(--muted); }
+.comment { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; }
+.comment p { margin: 0; }
+.comment a { color: var(--accent); font-size: 12px; }
+.pending { border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 13px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cards { display: grid; gap: 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; cursor: pointer; text-align: left; width: 100%; }
+.card-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.card-head .name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.card-head .time { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.depths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.cell { border-radius: 6px; padding: 4px 6px; background: var(--bg); border-top: 4px solid var(--lv-na); }
+.cell[data-level="warning"] { border-top-color: var(--lv-warning); }
+.cell[data-level="advisory"] { border-top-color: var(--lv-advisory); }
+.cell[data-level="none"] { border-top-color: var(--lv-none); }
+.cell small { display: block; font-size: 10px; color: var(--muted); }
+.cell b { font-size: 15px; }
+.trend { font-size: 13px; color: var(--muted); }
+.review { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; display: grid; gap: 6px; }
+.review code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; background: var(--bg); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* 地図 */
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+.seg button { border: 0; background: transparent; border-radius: 7px; padding: 8px 0; font-weight: 700; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.mapbox { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.mapbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.mapbox .tiles { filter: var(--map-filter); }
+.view-toggle { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+.view-toggle .chip { background: var(--surface); box-shadow: var(--shadow); }
+.attrib { position: absolute; left: 6px; bottom: 4px; font-size: 10px; color: var(--muted); background: var(--surface); padding: 0 4px; border-radius: 3px; opacity: 0.85; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.dot { cursor: pointer; }
+.map-summary { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; }
+.map-summary .headline { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.4; }
+.map-summary .headline em { font-style: normal; }
+.pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 1px 10px; font-size: 13px; font-weight: 700; color: var(--on-level); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.help-btn { justify-self: start; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+.help { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; font-size: 14px; }
+.help dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: start; }
+.help dt { font-weight: 700; white-space: nowrap; }
+.help dd { margin: 0; }
+.plain { font-size: 15px; line-height: 1.7; background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+.plain p { margin: 0; }
+.plain p + p { margin-top: 6px; }
+.seg-label { font-size: 12px; color: var(--muted); margin-bottom: -10px; }
+.unplaced { display: grid; gap: 6px; }
+.row { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; width: 100%; text-align: left; }
+.row .sw { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.row .v { margin-left: auto; font-weight: 700; }
+
+/* 似た過去日 */
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; }
+.weights { display: grid; gap: 6px; }
+.weight { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 13px; }
+.bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); }
+
+/* 過去データ */
+.daylist { display: grid; gap: 8px; }
+
+/* 下のシート（地点の詳細） */
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18); max-height: 75vh; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sheet .wrap { display: grid; gap: 12px; padding-block: 14px 20px; }
+.sheet-head { display: flex; align-items: flex-start; gap: 8px; }
+.sheet-head h3 { margin: 0; font-family: var(--font-display); font-size: 19px; }
+.close { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; flex: none; }
+.compare { font-size: 13px; color: var(--muted); }
+
+/* 下のタブ */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabs .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabs button { border: 0; background: none; padding: 8px 0 10px; font-size: 11px; color: var(--muted); cursor: pointer; display: grid; justify-items: center; gap: 2px; }
+.tabs button svg { width: 22px; height: 22px; }
+.tabs button[aria-current="page"] { color: var(--accent); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .sheet { animation: up 0.18s ease-out; } @keyframes up { from { transform: translateY(24px); opacity: 0.6; } } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">長島 赤潮情報<small id="ingested"></small></div>
+    <div class="datebar">
+      <button id="prev" type="button" aria-label="前の観測日">‹</button>
+      <output id="date"></output>
+      <button id="next" type="button" aria-label="次の観測日">›</button>
+    </div>
+  </div>
+</header>
+<div class="proto"><div class="wrap">画面の試作です。データは東町赤潮調査情報ブログの2026年6月21日・22日の実記事を自動で読み取ったもので、地点の位置は仮です。</div></div>
+
+<main>
+  <section class="wrap screen" id="s-today" aria-label="今日の状況"></section>
+  <section class="wrap screen" id="s-map" aria-label="地図" hidden></section>
+  <section class="wrap screen" id="s-similar" aria-label="似た過去日" hidden></section>
+  <section class="wrap screen" id="s-history" aria-label="過去データ" hidden></section>
+</main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="false" aria-labelledby="sheet-title"><div class="wrap" id="sheet-body"></div></div>
+
+<nav class="tabs" aria-label="画面の切り替え">
+  <div class="wrap">
+    <button type="button" data-tab="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>今日の状況</button>
+    <button type="button" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>地図</button>
+    <button type="button" data-tab="similar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>似た過去日</button>
+    <button type="button" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>過去データ</button>
+  </div>
+</nav>
+
+<script>
+const DATA = /*DATA*/null;
+const TILES = /*TILES*/null;
+
+const DEPTHS = ["0", "2", "5", "10"];
+const LEVEL_TEXT = { warning: "警報", advisory: "注意報", none: "基準未満" };
+const PLAIN = { warning: "危険", advisory: "注意", none: "平常" };
+const PLAIN_LONG = { warning: "危険（警報）", advisory: "注意（注意報）", none: "平常（基準未満）" };
+const ISLANDS = [
+  { name: "長島", lat: 32.155, lon: 130.155 }, { name: "獅子島", lat: 32.292, lon: 130.232 },
+  { name: "伊唐島", lat: 32.212, lon: 130.212 }, { name: "諸浦島", lat: 32.240, lon: 130.160 },
+  { name: "御所浦島", lat: 32.342, lon: 130.340 }, { name: "樋島", lat: 32.395, lon: 130.425 },
+  { name: "八代海", lat: 32.300, lon: 130.430, sea: true }, { name: "天草", lat: 32.440, lon: 130.200 },
+];
+function depthName(d) { return d === "0" ? "海面（0m）" : `深さ ${d}m`; }
+const RANK = { warning: 2, advisory: 1, none: 0 };
+const SPECIES_TEXT = { chattonella: "シャットネラ", karenia: "カレニア", cochlodinium: "コクロディニウム", unknown: "種不明" };
+const CATEGORY_TEXT = { offshore: "沖合", fisher: "漁業者", unknown: "区分なし" };
+const TREND_TEXT = { up: "⬆ 増えた", flat: "➡ 横ばい", down: "⬇ 減った" };
+const TILE_X0 = 3527, TILE_Y0 = 1656, WORLD = 4096 * 256;
+const VIEWS = { town: { w: 130.04, e: 130.29, n: 32.31, s: 32.05, label: "長島町" }, sea: { w: 130.04, e: 130.56, n: 32.48, s: 32.05, label: "八代海まで" } };
+
+const state = { dayIndex: DATA.days.length - 1, tab: "today", depth: "0", view: "town", filter: "all", help: false };
+
+function esc(text) {
+  return String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+function fmtDate(iso) {
+  const d = new Date(`${iso}T00:00:00+09:00`);
+  return `${d.getMonth() + 1}/${d.getDate()}（${"日月火水木金土"[d.getDay()]}）`;
+}
+function fmtValue(v) { return v === null || v === undefined ? "−" : v.toLocaleString("ja-JP"); }
+function levelColor(level) { return level ? `var(--lv-${level})` : "var(--lv-na)"; }
+function day() { return DATA.days[state.dayIndex]; }
+function prevDay() { return DATA.days[state.dayIndex - 1] ?? null; }
+function topLevel(levels) { return levels.reduce((a, l) => (l && (!a || RANK[l] > RANK[a]) ? l : a), null); }
+function stationLevel(s) { return s.level; }
+function sortStations(list) {
+  const peak = (s) => Math.max(...DEPTHS.map((d) => s.main[d]?.value ?? -1));
+  return [...list].sort((a, b) => (RANK[b.level] ?? -1) - (RANK[a.level] ?? -1) || peak(b) - peak(a));
+}
+
+// 前回比: ブログの矢印があればそれ、無ければ前回の観測日の同じ地点・同じ深さと比べる
+function compare(s, depth) {
+  if (s.trend) return { text: TREND_TEXT[s.trend], source: "ブログの昨日比" };
+  const before = prevDay()?.stations.find((p) => p.key === s.key);
+  const now = s.main[depth]?.value, then = before?.main[depth]?.value;
+  if (now === null || now === undefined || then === null || then === undefined) return null;
+  const text = now > then ? "⬆ 増えた" : now < then ? "⬇ 減った" : "➡ 横ばい";
+  return { text: `${text}（${fmtValue(then)} → ${fmtValue(now)}）`, source: `前回 ${fmtDate(prevDay().date)} と比べた自動計算` };
+}
+
+function cellsHtml(s) {
+  return `<div class="depths">${DEPTHS.map((d) => {
+    const c = s.main[d] ?? { value: null, level: null };
+    return `<div class="cell" data-level="${c.level ?? ""}"><small>${d}m</small><b>${fmtValue(c.value)}</b></div>`;
+  }).join("")}</div>`;
+}
+
+function renderToday() {
+  const d = day();
+  const level = d.summary.maxLevel;
+  const counts = { warning: 0, advisory: 0 };
+  d.stations.forEach((s) => { if (s.level === "warning") counts.warning++; else if (s.level === "advisory") counts.advisory++; });
+  const filtered = d.stations.filter((s) => state.filter === "all" || s.category === state.filter);
+  const reviews = d.stations.flatMap((s) => s.review.map((r) => ({ ...r, name: s.name })));
+  document.getElementById("s-today").innerHTML = `
+    <div class="verdict" data-level="${level ?? ""}">
+      <span class="label">${fmtDate(d.date)} の最高レベル（0・2・5・10m で判定）</span>
+      <span class="big">${level ? LEVEL_TEXT[level] : "判定なし"}</span>
+    </div>
+    <div class="counts">
+      <div class="count"><b style="color:var(--lv-warning)">${counts.warning}</b><span>警報の地点</span></div>
+      <div class="count"><b style="color:var(--lv-advisory)">${counts.advisory}</b><span>注意報の地点</span></div>
+      <div class="count"><b>${d.summary.reviewCount}</b><span>要確認の行</span></div>
+    </div>
+    <div class="comment">${d.comment.map((c) => `<p>${esc(c)}</p>`).join("")}
+      ${d.sourceUrls.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">ブログの記事を開く</a>`).join(" ")}</div>
+    <div class="pending">気温・水温・潮・満干は、環境データ（第2段階）を取り込んだあとにここに表示します。</div>
+    <div class="section-head"><h2>地点（危険度の高い順）</h2><span class="note">${filtered.length} 地点</span></div>
+    <div class="chips" role="group" aria-label="区分で絞り込む">
+      ${[["all", "すべて"], ["offshore", "沖合"], ["fisher", "漁業者検鏡"]].map(([k, t]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${state.filter === k}">${t}</button>`).join("")}
+    </div>
+    <div class="cards">${sortStations(filtered).map((s) => `
+      <button type="button" class="card" data-key="${esc(s.key)}">
+        <div class="card-head"><span class="name">${esc(s.name)}</span><span class="tag">${CATEGORY_TEXT[s.category]}</span>${s.trend ? `<span class="trend">${TREND_TEXT[s.trend].slice(0, 1)}</span>` : ""}<span class="time">${esc(s.time ?? "")}</span></div>
+        ${cellsHtml(s)}
+      </button>`).join("")}</div>
+    ${reviews.length ? `<div class="section-head"><h2>要確認（自動で読めなかった行）</h2></div>
+      ${reviews.map((r) => `<div class="review"><b>${esc(r.name)}</b><code>${esc(r.raw)}</code><span class="note">${esc(r.reason)}</span></div>`).join("")}` : ""}`;
+}
+
+function project(lat, lon) {
+  const x = ((lon + 180) / 360) * WORLD - TILE_X0 * 256;
+  const r = (lat * Math.PI) / 180;
+  const y = ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * WORLD - TILE_Y0 * 256;
+  return { x, y };
+}
+
+function renderMap() {
+  const d = day();
+  const v = VIEWS[state.view];
+  const tl = project(v.n, v.w), br = project(v.s, v.e);
+  const w = br.x - tl.x, h = br.y - tl.y, r = w / 62;
+  const placed = d.stations.filter((s) => s.pos);
+  const unplaced = sortStations(d.stations.filter((s) => !s.pos));
+  const wp = project(DATA.workplace.lat, DATA.workplace.lon);
+  const at = (s) => s.main[state.depth] ?? { value: null, level: null };
+  const count = (lv) => d.stations.filter((s) => at(s).value !== null && at(s).level === lv);
+  const danger = sortStations(count("warning")), caution = count("advisory"), normal = count("none");
+  const islands = ISLANDS.map((i) => {
+    const p = project(i.lat, i.lon);
+    return `<text x="${p.x}" y="${p.y}" font-size="${r * (i.sea ? 2.1 : 1.6)}" text-anchor="middle" fill="var(--muted)" ${i.sea ? 'font-style="italic" letter-spacing="0.3em"' : 'font-weight="700"'} stroke="var(--surface)" stroke-width="${r * 0.4}" paint-order="stroke" opacity="0.85">${i.name}</text>`;
+  }).join("");
+  const dots = sortStations(placed).reverse().map((s) => {
+    const p = project(s.pos.lat, s.pos.lon);
+    const c = at(s);
+    const color = c.value !== null ? levelColor(c.level) : "var(--lv-na)";
+    const size = c.level === "warning" ? 1.35 : c.level === "advisory" ? 1.1 : 0.8;
+    const rr = r * size;
+    const mark = c.level === "warning" ? "!" : c.level === "advisory" ? "△" : "";
+    const label = c.level === "warning" || c.level === "advisory"
+      ? `<text x="${p.x + rr + r * 0.4}" y="${p.y + r * 0.45}" font-size="${r * 1.25}" font-weight="700" fill="var(--ink)" stroke="var(--surface)" stroke-width="${r * 0.45}" paint-order="stroke">${esc(s.name)}</text>` : "";
+    return `<g class="dot" data-key="${esc(s.key)}" role="button" tabindex="0" aria-label="${esc(s.name)} ${c.level ? PLAIN[c.level] : "データなし"}">
+      <circle cx="${p.x}" cy="${p.y}" r="${rr}" fill="${color}" stroke="var(--surface)" stroke-width="${r * 0.3}"/>
+      ${mark ? `<text x="${p.x}" y="${p.y + rr * 0.38}" font-size="${rr * 1.1}" font-weight="700" text-anchor="middle" fill="var(--on-level)">${mark}</text>` : ""}${label}</g>`;
+  }).join("");
+  const pill = (lv, n) => `<span class="pill" style="background:${levelColor(lv)}">${PLAIN[lv]} ${n}か所</span>`;
+  const headline = danger.length
+    ? `${depthName(state.depth)}では <em style="color:var(--lv-warning)">危険が ${danger.length}か所</em> あります`
+    : caution.length ? `${depthName(state.depth)}では <em style="color:var(--lv-advisory)">注意が ${caution.length}か所</em> あります`
+    : `${depthName(state.depth)}は、危険・注意の場所はありません`;
+  document.getElementById("s-map").innerHTML = `
+    <div class="map-summary">
+      <div class="headline">${headline}</div>
+      <div class="pills">${pill("warning", danger.length)}${pill("advisory", caution.length)}${pill("none", normal.length)}</div>
+      ${danger.length ? `<p class="note">危険: ${danger.slice(0, 6).map((s) => esc(s.name)).join("、")}${danger.length > 6 ? " ほか" : ""}</p>` : ""}
+      <button type="button" class="help-btn" data-help="1" aria-expanded="${state.help}">${state.help ? "見方を閉じる" : "地図の見方"}</button>
+    </div>
+    ${state.help ? `<div class="help"><dl>
+      <dt><span class="pill" style="background:var(--lv-warning)">! 危険</span></dt><dd>警報の目安を超えています。魚への被害が出るおそれが高い状態です。</dd>
+      <dt><span class="pill" style="background:var(--lv-advisory)">△ 注意</span></dt><dd>注意報の目安を超えています。増えていないか見守ってください。</dd>
+      <dt><span class="pill" style="background:var(--lv-none)">平常</span></dt><dd>目安より少ない状態です。</dd>
+      <dt><span class="pill" style="background:var(--lv-na)">なし</span></dt><dd>その深さは測っていないか、データがありません。</dd>
+      <dt>数字</dt><dd>海水 1mL（小さじの 1/5 ほど）にいる赤潮プランクトンの数です。</dd>
+      <dt>深さ</dt><dd>上のボタンで、海面から 10m までの深さを切り替えて見られます。</dd>
+      <dt>◆ 仕事場</dt><dd>諸浦の養殖の仕事場です。</dd>
+    </dl></div>` : ""}
+    <div class="seg-label">どの深さを見るか</div>
+    <div class="seg" role="group" aria-label="深さ">${DEPTHS.map((dp) => `<button type="button" data-depth="${dp}" aria-pressed="${state.depth === dp}">${dp === "0" ? "海面 0m" : `${dp}m`}</button>`).join("")}</div>
+    <div class="mapbox">
+      <svg viewBox="${tl.x} ${tl.y} ${w} ${h}" role="img" aria-label="${v.label}の地図">
+        <g class="tiles">${TILES.map((t) => `<image href="${t.src}" x="${(t.x - TILE_X0) * 256}" y="${(t.y - TILE_Y0) * 256}" width="256" height="256"/>`).join("")}</g>
+        ${islands}
+        <g><path d="M${wp.x} ${wp.y - r * 1.6} L${wp.x + r * 1.2} ${wp.y} L${wp.x} ${wp.y + r * 1.6} L${wp.x - r * 1.2} ${wp.y} Z" fill="var(--accent)" stroke="var(--surface)" stroke-width="${r * 0.3}"/>
+          <text x="${wp.x - r * 1.6}" y="${wp.y + r * 0.5}" text-anchor="end" font-size="${r * 1.5}" font-weight="700" fill="var(--accent)" stroke="var(--surface)" stroke-width="${r * 0.5}" paint-order="stroke">仕事場</text></g>
+        ${dots}
+      </svg>
+      <div class="view-toggle">${Object.entries(VIEWS).map(([k, vv]) => `<button type="button" class="chip" data-view="${k}" aria-pressed="${state.view === k}">${vv.label}</button>`).join("")}</div>
+      <span class="attrib">地理院タイル（淡色）</span>
+    </div>
+    <p class="note">点を押すと、その場所の説明が出ます。地点の位置は仮で、正確な位置をいただいたら差し替えます。</p>
+    ${unplaced.length ? `<div class="section-head"><h2>地図に載せていない場所</h2><span class="note">${unplaced.length} か所（位置を確認中）</span></div>
+      <div class="unplaced">${unplaced.map((s) => { const c = at(s); return `<button type="button" class="row" data-key="${esc(s.key)}"><span class="sw" style="background:${c.value !== null ? levelColor(c.level) : "var(--lv-na)"}"></span>${esc(s.name)}<span class="tag">${c.value !== null && c.level ? PLAIN[c.level] : "なし"}</span><span class="v">${fmtValue(c.value)}</span></button>`; }).join("")}</div>` : ""}`;
+}
+
+function renderSimilar() {
+  const weights = [["赤潮が出ている地点の並び", 40], ["風向・風速（アメダス阿久根）", 25], ["潮（大潮・小潮、潮位差）", 20], ["気温・水温", 15]];
+  document.getElementById("s-similar").innerHTML = `
+    <div class="section-head"><h2>${fmtDate(day().date)} に似た過去の日</h2></div>
+    <div class="pending">似た過去日は、風・潮・気温のデータ（第2段階）と過去の全記事を取り込んだあとに表示します。ここでは、どのように比べるかをお見せします。</div>
+    <div class="weights">${weights.map(([t, w]) => `<div class="weight"><span>${t}</span><b>${w}%</b><div class="bar"><span style="width:${w}%"></span></div></div>`).join("")}</div>
+    <ol class="steps">
+      <li>同じ時期（前後30日）の過去の観測日から、近さが 0.7 以上の日を最大3件出します</li>
+      <li>1件を選ぶと、その日と、その後の観測日の地図を日付送りで見られます（0m / 2m / 5m / 10m）</li>
+      <li>地点ごとに増えた・減ったの矢印を出し、赤潮が広がった方向を見られるようにします</li>
+    </ol>
+    <p class="note">予測ではなく、過去の似た例（参考）です。似た日が無いときは「似た過去の状況はありません」と表示します。</p>`;
+}
+
+function renderHistory() {
+  document.getElementById("s-history").innerHTML = `
+    <div class="section-head"><h2>観測日の一覧</h2><span class="note">試作では2日分</span></div>
+    <div class="daylist">${[...DATA.days].map((d, i) => ({ d, i })).reverse().map(({ d, i }) => `
+      <button type="button" class="row" data-day="${i}"><span class="sw" style="background:${levelColor(d.summary.maxLevel)}"></span><b>${fmtDate(d.date)}</b>
+        <span class="tag">${d.summary.maxLevel ? LEVEL_TEXT[d.summary.maxLevel] : "判定なし"}</span><span class="v">${d.stations.length} 地点</span></button>`).join("")}</div>
+    <p class="note">本番では、2021年からの約280記事を日付から選べるようにします。</p>`;
+}
+
+function openSheet(key) {
+  const s = day().stations.find((x) => x.key === key);
+  if (!s) return;
+  const cmp = compare(s, state.depth);
+  const c = s.main[state.depth] ?? { value: null, level: null, species: null };
+  const sp = c.species ?? s.species[0];
+  const th = DATA.thresholds.species[sp === "unknown" || !sp ? DATA.thresholds.unknownSpeciesAs : sp];
+  const plain = c.value === null
+    ? `<p>${depthName(state.depth)}は、この日は測っていないか、データがありません。</p>`
+    : `<p>${depthName(state.depth)}の${SPECIES_TEXT[sp] ?? "プランクトン"}は、海水 1mL あたり <b>${fmtValue(c.value)}</b> 細胞です。</p>
+       <p>${c.level === "warning" ? `<b style="color:var(--lv-warning)">危険（警報）</b>の目安 ${th.warning} 細胞を超えています。`
+         : c.level === "advisory" ? `<b style="color:var(--lv-advisory)">注意（注意報）</b>の目安 ${th.advisory} 細胞を超えています（危険の目安は ${th.warning} 細胞）。`
+         : `注意の目安 ${th.advisory} 細胞より少なく、<b style="color:var(--lv-none)">平常</b>です。`}</p>
+       ${cmp ? `<p>${esc(cmp.text.replace("⬆ ", "前回より").replace("⬇ ", "前回より").replace("➡ ", "前回と"))}</p>` : ""}
+       ${sp === "unknown" ? `<p class="note">ブログに種の記載が無いため、シャットネラの目安で判定しています。</p>` : ""}`;
+  document.getElementById("sheet-body").innerHTML = `
+    <div class="sheet-head"><div><h3 id="sheet-title">${esc(s.name)}</h3>
+      <span class="note">${CATEGORY_TEXT[s.category]}・${esc(s.time ?? "時刻なし")}・${s.species.map((x) => SPECIES_TEXT[x]).join("、")}</span></div>
+      <button type="button" class="close" id="close" aria-label="閉じる">×</button></div>
+    <div class="plain">${plain}</div>
+    <div class="verdict" data-level="${s.level ?? ""}" style="padding:10px 14px"><span class="label">この場所の一番高いレベル（海面〜10m）</span><span class="big" style="font-size:22px">${s.level ? PLAIN_LONG[s.level] : "判定なし"}</span></div>
+    ${cellsHtml(s)}
+    ${cmp ? `<div class="compare"><b>${esc(cmp.text)}</b><br>${esc(cmp.source)}</div>` : `<div class="compare">前回比: 比べられるデータがありません</div>`}
+    ${s.extra.length ? `<div class="compare">ほかの深さ（判定なし）: ${s.extra.map((e) => `${e.depth}m ${fmtValue(e.value)}`).join("、")}</div>` : ""}
+    ${s.review.map((r) => `<div class="review"><b>要確認</b><code>${esc(r.raw)}</code><span class="note">${esc(r.reason)}</span></div>`).join("")}
+    <p class="note">単位は細胞/mL。種不明はシャットネラの基準で判定しています。</p>`;
+  const sheet = document.getElementById("sheet");
+  sheet.hidden = false;
+  document.getElementById("close").focus();
+}
+function closeSheet() { document.getElementById("sheet").hidden = true; }
+
+function render() {
+  const d = day();
+  document.getElementById("date").textContent = fmtDate(d.date);
+  document.getElementById("ingested").textContent = `最終取り込み: ${fmtDate(DATA.days.at(-1).date)} の記事まで（試作）`;
+  document.getElementById("prev").disabled = state.dayIndex === 0;
+  document.getElementById("next").disabled = state.dayIndex === DATA.days.length - 1;
+  ({ today: renderToday, map: renderMap, similar: renderSimilar, history: renderHistory })[state.tab]();
+  document.querySelectorAll(".screen").forEach((el) => { el.hidden = el.id !== `s-${state.tab}`; });
+  document.querySelectorAll(".tabs button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.tab === state.tab));
+  document.querySelectorAll(".tabs button[aria-current]").forEach((b) => b.setAttribute("aria-current", "page"));
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, .dot");
+  if (!t) return;
+  if (t.id === "close") return closeSheet();
+  if (t.id === "prev" || t.id === "next") { state.dayIndex += t.id === "prev" ? -1 : 1; closeSheet(); return render(); }
+  if (t.dataset.tab) { state.tab = t.dataset.tab; closeSheet(); window.scrollTo(0, 0); return render(); }
+  if (t.dataset.depth) { state.depth = t.dataset.depth; return render(); }
+  if (t.dataset.help) { state.help = !state.help; return render(); }
+  if (t.dataset.view) { state.view = t.dataset.view; return render(); }
+  if (t.dataset.filter) { state.filter = t.dataset.filter; return render(); }
+  if (t.dataset.day) { state.dayIndex = Number(t.dataset.day); state.tab = "today"; return render(); }
+  if (t.dataset.key) return openSheet(t.dataset.key);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeSheet();
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("dot")) { e.preventDefault(); openSheet(e.target.dataset.key); }
+});
+render();
+</script>
