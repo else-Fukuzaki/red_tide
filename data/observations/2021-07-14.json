@@ -161,6 +161,21 @@
     },
     {
       "date": "2021-07-14",
+      "time": null,
+      "station": null,
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "（1・44・48・46・52・129・289・402・36・4・29）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-5.html",
+      "level": null
+    },
+    {
+      "date": "2021-07-14",
       "time": "8:25",
       "station": "大築島南",
       "category": "offshore",
@@ -1351,7 +1366,7 @@
   "summary": {
     "date": "2021-07-14",
     "maxLevel": "warning",
-    "recordCount": 37,
-    "reviewCount": 0
+    "recordCount": 38,
+    "reviewCount": 1
   }
 }

@@ -631,6 +631,21 @@
     },
     {
       "date": "2022-08-12",
+      "time": null,
+      "station": null,
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "1m‐100,000",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-52.html",
+      "level": null
+    },
+    {
+      "date": "2022-08-12",
       "time": "10:45",
       "station": "楠浦",
       "category": "offshore",
@@ -1407,6 +1422,21 @@
       "raw": "御所浦漁場(200，100，50)",
       "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-52.html",
       "level": "advisory"
+    },
+    {
+      "date": "2022-08-12",
+      "time": "12:00",
+      "station": "御所浦湾奥",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "御所浦湾奥0m‐30,000",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-52.html",
+      "level": null
     },
     {
       "date": "2022-08-12",
@@ -2590,7 +2620,7 @@
   "summary": {
     "date": "2022-08-12",
     "maxLevel": "warning",
-    "recordCount": 80,
-    "reviewCount": 0
+    "recordCount": 82,
+    "reviewCount": 2
   }
 }

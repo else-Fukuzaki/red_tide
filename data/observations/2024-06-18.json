@@ -13,6 +13,36 @@
   "observations": [
     {
       "date": "2024-06-18",
+      "time": null,
+      "station": null,
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "（82,86,31）〔800,2500,300〕",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-185.html",
+      "level": null
+    },
+    {
+      "date": "2024-06-18",
+      "time": null,
+      "station": null,
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "（84,92,25）〔50,100,30〕",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-185.html",
+      "level": null
+    },
+    {
+      "date": "2024-06-18",
       "time": "14:00",
       "station": "伊唐エビス前",
       "category": "unknown",
@@ -3042,7 +3072,7 @@
   "summary": {
     "date": "2024-06-18",
     "maxLevel": "warning",
-    "recordCount": 94,
-    "reviewCount": 2
+    "recordCount": 96,
+    "reviewCount": 4
   }
 }

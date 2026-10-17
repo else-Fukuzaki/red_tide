@@ -712,6 +712,21 @@
     },
     {
       "date": "2024-07-05",
+      "time": null,
+      "station": null,
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "11.20　ノサバ　　　　　（49,86,136,78,64）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-207.html",
+      "level": null
+    },
+    {
+      "date": "2024-07-05",
       "time": "11:35",
       "station": "御所浦漁場",
       "category": "offshore",
@@ -914,6 +929,21 @@
       "raw": "12:30　大平   　　　　　（7,51,26,18,13）",
       "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-207.html",
       "level": "warning"
+    },
+    {
+      "date": "2024-07-05",
+      "time": null,
+      "station": null,
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "12.35　大平奥   　　　　（12,26,19,37,31）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-207.html",
+      "level": null
     },
     {
       "date": "2024-07-05",
@@ -3342,7 +3372,7 @@
   "summary": {
     "date": "2024-07-05",
     "maxLevel": "warning",
-    "recordCount": 95,
-    "reviewCount": 0
+    "recordCount": 97,
+    "reviewCount": 2
   }
 }

@@ -19,6 +19,21 @@
   "observations": [
     {
       "date": "2021-07-18",
+      "time": null,
+      "station": null,
+      "category": "offshore",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "12時頃　採石場沖(0ｍ-975・4ｍ-2350)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-9.html",
+      "level": null
+    },
+    {
+      "date": "2021-07-18",
       "time": "11:15",
       "station": "三船沖",
       "category": "offshore",
@@ -3168,7 +3183,7 @@
   "summary": {
     "date": "2021-07-18",
     "maxLevel": "warning",
-    "recordCount": 82,
-    "reviewCount": 0
+    "recordCount": 83,
+    "reviewCount": 1
   }
 }

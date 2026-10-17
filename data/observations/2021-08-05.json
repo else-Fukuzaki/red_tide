@@ -158,6 +158,21 @@
     {
       "date": "2021-08-05",
       "time": null,
+      "station": null,
+      "category": "unknown",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "0.8m-192,コクロ1500",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-25.html",
+      "level": null
+    },
+    {
+      "date": "2021-08-05",
+      "time": null,
       "station": "コクロ",
       "category": "unknown",
       "species": "chattonella",
@@ -435,6 +450,21 @@
     },
     {
       "date": "2021-08-05",
+      "time": null,
+      "station": "ゴニオラックス",
+      "category": "unknown",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "ゴニオラックス50~100",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-25.html",
+      "level": null
+    },
+    {
+      "date": "2021-08-05",
       "time": "7:55",
       "station": "小伊唐東",
       "category": "unknown",
@@ -468,6 +498,21 @@
       "raw": "7:55小伊唐東(0・0・0・0)",
       "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-25.html",
       "level": "none"
+    },
+    {
+      "date": "2021-08-05",
+      "time": null,
+      "station": "ゴニオラックス",
+      "category": "unknown",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "ゴニオラックス300~500",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-25.html",
+      "level": null
     },
     {
       "date": "2021-08-05",
@@ -507,6 +552,21 @@
     },
     {
       "date": "2021-08-05",
+      "time": null,
+      "station": "ゴニオラックス",
+      "category": "unknown",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "ゴニオラックス500~1000",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-25.html",
+      "level": null
+    },
+    {
+      "date": "2021-08-05",
       "time": "7:35",
       "station": "脇崎沖",
       "category": "unknown",
@@ -543,6 +603,21 @@
     },
     {
       "date": "2021-08-05",
+      "time": null,
+      "station": "ゴニオラックス",
+      "category": "unknown",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "ゴニオラックス300~500",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-25.html",
+      "level": null
+    },
+    {
+      "date": "2021-08-05",
       "time": "7:20",
       "station": "ダム下",
       "category": "unknown",
@@ -576,12 +651,27 @@
       "raw": "7:20ダム下(0・0・0・0)",
       "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-25.html",
       "level": "none"
+    },
+    {
+      "date": "2021-08-05",
+      "time": null,
+      "station": "ゴニオラックス",
+      "category": "unknown",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "ゴニオラックス500~1000",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-25.html",
+      "level": null
     }
   ],
   "summary": {
     "date": "2021-08-05",
     "maxLevel": "warning",
-    "recordCount": 16,
-    "reviewCount": 0
+    "recordCount": 22,
+    "reviewCount": 6
   }
 }

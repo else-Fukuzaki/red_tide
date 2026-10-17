@@ -1819,6 +1819,21 @@
     },
     {
       "date": "2023-06-23",
+      "time": "9:05",
+      "station": null,
+      "category": "offshore",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "9:05　18会　　　　　（19,16,15,8,8）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-87.html",
+      "level": null
+    },
+    {
+      "date": "2023-06-23",
       "time": "9:00",
       "station": "宮ノ浦浮標識沖",
       "category": "offshore",
@@ -3850,7 +3865,7 @@
   "summary": {
     "date": "2023-06-23",
     "maxLevel": "warning",
-    "recordCount": 118,
-    "reviewCount": 28
+    "recordCount": 119,
+    "reviewCount": 29
   }
 }

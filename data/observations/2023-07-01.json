@@ -160,6 +160,21 @@
     },
     {
       "date": "2023-07-01",
+      "time": "11:10",
+      "station": "姫戸ブイ",
+      "category": "unknown",
+      "species": "unknown",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "⬆11:10  姫戸ブイ　　　（33,43,5,1,2,1,0,0,0m泥水-53）",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-102.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-01",
       "time": "10:40",
       "station": "樋島東",
       "category": "unknown",
@@ -1601,7 +1616,7 @@
   "summary": {
     "date": "2023-07-01",
     "maxLevel": "warning",
-    "recordCount": 48,
-    "reviewCount": 6
+    "recordCount": 49,
+    "reviewCount": 7
   }
 }

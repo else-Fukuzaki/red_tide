@@ -144,6 +144,21 @@
     },
     {
       "date": "2023-07-20",
+      "time": "14:55",
+      "station": "幣串長鼻",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "14:55　幣串長鼻　　　　　　　　　　＜800,228,51,29,8,7,2,3,薄着色0m-1600,着色0m-4000＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-117.html",
+      "level": null
+    },
+    {
+      "date": "2023-07-20",
       "time": "14:20",
       "station": "採石場",
       "category": "offshore",
@@ -390,6 +405,21 @@
       "raw": "12:35　楠浦　　　　　　　　　　　　＜500,3000,700,200,86,-,-,38,0.6m-6000＞",
       "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-117.html",
       "level": "warning"
+    },
+    {
+      "date": "2023-07-20",
+      "time": "12:20",
+      "station": "惣津島沖",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "12:20　惣津島沖　　　　　　　　　　＜3000,1000,500,42,23,-,-,-,着色域15000＞",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-117.html",
+      "level": null
     },
     {
       "date": "2023-07-20",
@@ -731,7 +761,7 @@
   "summary": {
     "date": "2023-07-20",
     "maxLevel": "warning",
-    "recordCount": 15,
-    "reviewCount": 1
+    "recordCount": 17,
+    "reviewCount": 3
   }
 }

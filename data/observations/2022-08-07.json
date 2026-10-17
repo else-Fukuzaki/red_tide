@@ -206,6 +206,42 @@
     },
     {
       "date": "2022-08-07",
+      "time": "12:00",
+      "station": "湯ノ口沖",
+      "category": "offshore",
+      "species": "karenia",
+      "depths": [
+        {
+          "depth": 0,
+          "value": 50000,
+          "level": "warning"
+        },
+        {
+          "depth": 2,
+          "value": 30000,
+          "level": "warning"
+        },
+        {
+          "depth": 5,
+          "value": 8500,
+          "level": "warning"
+        },
+        {
+          "depth": 10,
+          "value": 3000,
+          "level": "warning"
+        }
+      ],
+      "depthsAssumed": false,
+      "trend": "up",
+      "status": "ok",
+      "reviewReason": null,
+      "raw": "↑12:00 湯ノ口沖(50000以上,30000,8500,3000)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-42.html",
+      "level": "warning"
+    },
+    {
+      "date": "2022-08-07",
       "time": "11:40",
       "station": "御所浦島採石場沖(濃)",
       "category": "offshore",
@@ -2339,7 +2375,7 @@
   "summary": {
     "date": "2022-08-07",
     "maxLevel": "warning",
-    "recordCount": 71,
+    "recordCount": 72,
     "reviewCount": 0
   }
 }

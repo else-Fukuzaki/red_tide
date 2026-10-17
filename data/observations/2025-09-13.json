@@ -374,6 +374,21 @@
     {
       "date": "2025-09-13",
       "time": "6:00",
+      "station": "本浦木ノ根",
+      "category": "fisher",
+      "species": "karenia",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "⬇本　浦　木ノ根 　0・-・0・0)",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-269.html",
+      "level": null
+    },
+    {
+      "date": "2025-09-13",
+      "time": "6:00",
       "station": "本浦野島北",
       "category": "fisher",
       "species": "karenia",
@@ -1203,7 +1218,7 @@
   "summary": {
     "date": "2025-09-13",
     "maxLevel": "none",
-    "recordCount": 33,
-    "reviewCount": 0
+    "recordCount": 34,
+    "reviewCount": 1
   }
 }

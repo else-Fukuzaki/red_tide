@@ -338,6 +338,21 @@
     },
     {
       "date": "2021-07-13",
+      "time": null,
+      "station": null,
+      "category": "unknown",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "1m(着色)-2,500",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-4.html",
+      "level": null
+    },
+    {
+      "date": "2021-07-13",
       "time": "9:45",
       "station": "大築島北",
       "category": "unknown",
@@ -371,6 +386,21 @@
       "raw": "9:45大築島北(79・198・57・2)",
       "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-4.html",
       "level": "warning"
+    },
+    {
+      "date": "2021-07-13",
+      "time": "10:05",
+      "station": "姫戸港沖着色",
+      "category": "unknown",
+      "species": "chattonella",
+      "depths": [],
+      "depthsAssumed": false,
+      "trend": null,
+      "status": "needs_review",
+      "reviewReason": "読めない行",
+      "raw": "10:05姫戸港沖着色0.5m-10,000",
+      "sourceUrl": "https://kanriakashiwo.blog.fc2.com/blog-entry-4.html",
+      "level": null
     },
     {
       "date": "2021-07-13",
@@ -566,7 +596,7 @@
   "summary": {
     "date": "2021-07-13",
     "maxLevel": "warning",
-    "recordCount": 15,
-    "reviewCount": 0
+    "recordCount": 17,
+    "reviewCount": 2
   }
 }
