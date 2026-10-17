@@ -1,0 +1,25 @@
+{
+  "name": "red-tide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx src/ingest/cli.ts",
+    "corpus:report": "tsx scripts/corpus-report.ts",
+    "corpus:check": "tsx scripts/corpus-report.ts --check"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@vitest/coverage-v8": "^5.0.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "entities": "^8.1.0",
+    "zod": "^4.6.7"
+  }
+}

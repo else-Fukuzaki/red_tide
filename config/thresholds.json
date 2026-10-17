@@ -1,0 +1,10 @@
+{
+  "unit": "cells/mL",
+  "species": {
+    "chattonella": { "advisory": 5, "warning": 10 },
+    "karenia": { "advisory": 100, "warning": 1000 },
+    "cochlodinium": { "advisory": 10, "warning": 300 }
+  },
+  "unknownSpeciesAs": "chattonella",
+  "judgedDepths": [0, 2, 5, 10]
+}
