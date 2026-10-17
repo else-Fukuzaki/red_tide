@@ -19,7 +19,7 @@ export interface Observation {
   category: Category;
   species: Species;
   depths: DepthValue[];
-  depthsAssumed: boolean; // 深さの宣言が無く、値の数から推定した
+  depthsAssumed: boolean; // 深さを値の数から推定した（宣言が無い、または宣言より値が少なく標準の深さを当てた）
   trend: Trend; // ブログに書かれた昨日比の矢印
   status: ObservationStatus;
   reviewReason: string | null;
