@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import { parseContinuation, parseDataLine, parseTimeLine } from "../../src/parse/lines";
+
+describe("parseTimeLine", () => {
+  it.each([
+    ["13:00", "13:00"],
+    ["6:00~7:00", "6:00~7:00"],
+    ["11:00※矢印は昨日比", "11:00"],
+  ])("%s", (line, expected) => {
+    expect(parseTimeLine(line)).toBe(expected);
+  });
+
+  it("時刻で始まるデータ行は時刻行ではない", () => {
+    expect(parseTimeLine("12:45 琵琶首 (85,21,12,17)")).toBeNull();
+  });
+});
+
+describe("parseContinuation", () => {
+  it("追加層だけの行", () => {
+    expect(parseContinuation("20m - 2")).toEqual([{ depth: 20, value: 2 }]);
+  });
+
+  it("地点名がある行は続きの行ではない", () => {
+    expect(parseContinuation("薄井 イワシヘタ 0m-1900")).toBeNull();
+  });
+});
+
+describe("parseDataLine", () => {
+  it("矢印・時刻・地点・値・追加層", () => {
+    expect(parseDataLine("⬆12:10 幣串漁場 (120,110,130,80)20m-60,25m-50")).toEqual({
+      kind: "values",
+      trend: "up",
+      time: "12:10",
+      station: "幣串漁場",
+      groups: [{ bracket: "(", values: { kind: "positional", values: [120, 110, 130, 80] } }],
+      extras: [
+        { depth: 20, value: 60 },
+        { depth: 25, value: 50 },
+      ],
+    });
+  });
+
+  it("矢印の後に空白があっても読む", () => {
+    expect(parseDataLine("➡ 幣 串 片側 (0,0,0,2)")).toMatchObject({ trend: "flat", station: "幣 串 片側" });
+  });
+
+  it("値でない括弧は地点名の一部", () => {
+    expect(parseDataLine("13:25 湯ノ口沖(薄)(500,1000,2500,750)")).toMatchObject({ station: "湯ノ口沖(薄)" });
+    expect(parseDataLine("13:15 湯ノ口沖(濃) (15000,12500,11000,7500)")).toMatchObject({ station: "湯ノ口沖(濃)" });
+  });
+
+  it("続く括弧は別の種の値として読む", () => {
+    const line = parseDataLine("16:30 横島西 (19,12,7,11,3,1,0) <5m-10,10m-57>");
+
+    expect(line?.kind === "values" && line.groups.map((g) => g.bracket)).toEqual(["(", "<"]);
+  });
+
+  it("[] は空の値", () => {
+    expect(parseDataLine("伊唐 板ノ浦上 []")).toMatchObject({ groups: [{ bracket: "[", values: { kind: "empty" } }] });
+  });
+
+  it("括弧が無く深さ付きの値だけの行", () => {
+    expect(parseDataLine("薄井 イワシヘタ 0m-1900")).toEqual({
+      kind: "values",
+      trend: null,
+      time: null,
+      station: "薄井 イワシヘタ",
+      groups: [],
+      extras: [{ depth: 0, value: 1900 }],
+    });
+  });
+
+  it("文章形式", () => {
+    expect(parseDataLine("田浦 11細胞/ml")).toEqual({ kind: "textForm", station: "田浦", value: 11 });
+  });
+
+  it.each([
+    ["本日も漁業者検鏡(11:00)"],
+    ["8月5日(月)大潮"],
+    ["琵琶首で最大細胞数2000細胞確認。"],
+    ["1"],
+  ])("データ行ではない: %s", (line) => {
+    expect(parseDataLine(line)).toBeNull();
+  });
+});
