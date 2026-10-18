@@ -101,7 +101,13 @@ h2 { font-family: var(--font-display); font-size: 18px; margin: 0; text-wrap: ba
 .seg button { border: 0; background: transparent; border-radius: 7px; padding: 8px 0; font-weight: 700; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
 .mapbox { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-.mapbox svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+/* 指1本はページのスクロール、2本指の拡大縮小は地図だけで扱う。拡大中は指1本で地図を動かす */
+.mapbox svg { display: block; width: 100%; height: auto; touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; }
+.mapbox svg.zoomed { touch-action: none; cursor: grab; }
+.zoom-ctl { position: absolute; right: 8px; bottom: 8px; display: grid; gap: 4px; }
+.zoom-ctl button { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; }
+.zoom-ctl button.reset { font-size: 11px; }
+.zoom-ctl button:disabled { opacity: 0.4; cursor: default; }
 .mapbox .tiles { filter: var(--map-filter); }
 .view-toggle { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
 .view-toggle .chip { background: var(--surface); box-shadow: var(--shadow); }
@@ -207,7 +213,10 @@ const TREND_TEXT = { up: "⬆ 増えた", flat: "➡ 横ばい", down: "⬇ 減�
 const TILE_X0 = 3527, TILE_Y0 = 1656, WORLD = 4096 * 256;
 const VIEWS = { town: { w: 130.04, e: 130.29, n: 32.31, s: 32.05, label: "長島町" }, sea: { w: 130.04, e: 130.56, n: 32.48, s: 32.05, label: "八代海まで" } };
 
-const state = { dayIndex: DATA.days.length - 1, tab: "today", depth: "0", view: "town", filter: "all", help: false };
+const ZOOM_MAX = 4, ZOOM_STEP = 1.5, TAP_SLOP = 6; // 最大の倍率、ボタン1回の倍率、指が動いたとみなす距離（px）
+const ZOOM_NONE = { k: 1, cx: null, cy: null }; // cx・cy は表示の中心（地図の座標）。null は全体の中心
+
+const state = { dayIndex: DATA.days.length - 1, tab: "today", depth: "0", view: "town", filter: "all", help: false, zoom: ZOOM_NONE };
 
 function esc(text) {
   return String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -297,17 +306,38 @@ function areaViews(d, depth) {
   }).filter((a) => a.members.length > 0);
 }
 
-function renderMap() {
-  const d = day();
+function cellAt(s) { return s.main[state.depth] ?? { value: null, level: null }; }
+function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
+
+// 「長島町」「八代海まで」の全体の範囲（地図の座標）
+function baseView() {
   const v = VIEWS[state.view];
   const tl = project(v.n, v.w), br = project(v.s, v.e);
-  const w = br.x - tl.x, h = br.y - tl.y, r = w / 62;
+  return { x: tl.x, y: tl.y, w: br.x - tl.x, h: br.y - tl.y };
+}
+
+// 今の倍率で見えている範囲。全体の外にははみ出さない
+function currentView() {
+  const b = baseView(), { k, cx, cy } = state.zoom;
+  const w = b.w / k, h = b.h / k;
+  const x = clamp((cx ?? b.x + b.w / 2) - w / 2, b.x, b.x + b.w - w);
+  const y = clamp((cy ?? b.y + b.h / 2) - h / 2, b.y, b.y + b.h - h);
+  return { x, y, w, h };
+}
+
+function setZoom(k, cx, cy) {
+  state.zoom = { k: clamp(k, 1, ZOOM_MAX), cx, cy };
+  const v = currentView(); // はみ出した中心を戻して覚える
+  state.zoom = { ...state.zoom, cx: v.x + v.w / 2, cy: v.y + v.h / 2 };
+}
+
+// 点・文字の基準の大きさ。拡大しても画面上の大きさは変えない
+function markSize() { return baseView().w / 62 / state.zoom.k; }
+
+function mapOverlay(d, r) {
+  const at = cellAt;
   const placed = d.stations.filter((s) => s.pos);
-  const unplaced = sortStations(d.stations.filter((s) => !s.pos));
   const wp = project(DATA.workplace.lat, DATA.workplace.lon);
-  const at = (s) => s.main[state.depth] ?? { value: null, level: null };
-  const count = (lv) => d.stations.filter((s) => at(s).value !== null && at(s).level === lv);
-  const danger = sortStations(count("warning")), caution = count("advisory"), normal = count("none");
   const islands = ISLANDS.map((i) => {
     const p = project(i.lat, i.lon);
     return `<text x="${p.x}" y="${p.y}" font-size="${r * (i.sea ? 2.1 : 1.6)}" text-anchor="middle" fill="var(--muted)" ${i.sea ? 'font-style="italic" letter-spacing="0.3em"' : 'font-weight="700"'} stroke="var(--surface)" stroke-width="${r * 0.4}" paint-order="stroke" opacity="0.85">${i.name}</text>`;
@@ -334,6 +364,33 @@ function renderMap() {
     return `<g class="area"><circle cx="${cx}" cy="${cy}" r="${rad}" fill="${color}" fill-opacity="0.2" stroke="${color}" stroke-width="${r * 0.25}" stroke-dasharray="${r * 0.8} ${r * 0.5}"/>
       <text x="${cx}" y="${cy - rad - r * 0.5}" text-anchor="middle" font-size="${r * 1.35}" font-weight="700" fill="${color}" stroke="var(--surface)" stroke-width="${r * 0.5}" paint-order="stroke">${esc(a.name)}${a.measured.length && a.level ? ` ${PLAIN[a.level]}` : ""}</text></g>`;
   }).join("");
+  return `${islands}${blobs}
+    <g><path d="M${wp.x} ${wp.y - r * 1.6} L${wp.x + r * 1.2} ${wp.y} L${wp.x} ${wp.y + r * 1.6} L${wp.x - r * 1.2} ${wp.y} Z" fill="var(--accent)" stroke="var(--surface)" stroke-width="${r * 0.3}"/>
+      <text x="${wp.x - r * 1.6}" y="${wp.y + r * 0.5}" text-anchor="end" font-size="${r * 1.5}" font-weight="700" fill="var(--accent)" stroke="var(--surface)" stroke-width="${r * 0.5}" paint-order="stroke">仕事場</text></g>
+    ${dots}`;
+}
+
+// 倍率・位置が変わったときは、地図の画像はそのままで見える範囲と印だけ描き直す
+function drawMap() {
+  const svg = document.querySelector("#s-map svg");
+  if (!svg) return;
+  const v = currentView();
+  svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
+  svg.classList.toggle("zoomed", state.zoom.k > 1);
+  svg.querySelector(".overlay").innerHTML = mapOverlay(day(), markSize());
+  document.querySelector('[data-zoom="in"]').disabled = state.zoom.k >= ZOOM_MAX;
+  document.querySelector('[data-zoom="out"]').disabled = state.zoom.k <= 1;
+  document.querySelector('[data-zoom="reset"]').disabled = state.zoom.k <= 1;
+}
+
+function renderMap() {
+  const d = day();
+  const v = VIEWS[state.view];
+  const unplaced = sortStations(d.stations.filter((s) => !s.pos));
+  const at = cellAt;
+  const count = (lv) => d.stations.filter((s) => at(s).value !== null && at(s).level === lv);
+  const danger = sortStations(count("warning")), caution = count("advisory"), normal = count("none");
+  const areas = areaViews(d, state.depth);
   const areaRows = [...areas].sort((x, y) => (RANK[y.level] ?? -1) - (RANK[x.level] ?? -1)).map((a) => `
     <div class="row" style="cursor:default"><span class="sw" style="background:${a.measured.length ? levelColor(a.level) : "var(--lv-na)"}"></span><b>${esc(a.name)}</b>
       <span class="tag">${a.measured.length && a.level ? PLAIN[a.level] : "データなし"}</span>
@@ -359,27 +416,116 @@ function renderMap() {
       <dt>深さ</dt><dd>上のボタンで、海面から 10m までの深さを切り替えて見られます。</dd>
       <dt>点線の円</dt><dd>地区のまとまりです。地区の中で一番高いレベルの色で塗っています。</dd>
       <dt>◆ 仕事場</dt><dd>諸浦の養殖の仕事場です。</dd>
+      <dt>＋ − 全体</dt><dd>地図を拡大・縮小します。2本指で広げる・つまむこともできます。「全体」で元の大きさに戻ります。</dd>
     </dl></div>` : ""}
     <div class="seg-label">どの深さを見るか</div>
     <div class="seg" role="group" aria-label="深さ">${DEPTHS.map((dp) => `<button type="button" data-depth="${dp}" aria-pressed="${state.depth === dp}">${dp === "0" ? "海面 0m" : `${dp}m`}</button>`).join("")}</div>
     <div class="mapbox">
-      <svg viewBox="${tl.x} ${tl.y} ${w} ${h}" role="img" aria-label="${v.label}の地図">
+      <svg role="img" aria-label="${v.label}の地図">
         <g class="tiles">${TILES.map((t) => `<image href="${t.src}" x="${(t.x - TILE_X0) * 256}" y="${(t.y - TILE_Y0) * 256}" width="256" height="256"/>`).join("")}</g>
-        ${islands}
-        ${blobs}
-        <g><path d="M${wp.x} ${wp.y - r * 1.6} L${wp.x + r * 1.2} ${wp.y} L${wp.x} ${wp.y + r * 1.6} L${wp.x - r * 1.2} ${wp.y} Z" fill="var(--accent)" stroke="var(--surface)" stroke-width="${r * 0.3}"/>
-          <text x="${wp.x - r * 1.6}" y="${wp.y + r * 0.5}" text-anchor="end" font-size="${r * 1.5}" font-weight="700" fill="var(--accent)" stroke="var(--surface)" stroke-width="${r * 0.5}" paint-order="stroke">仕事場</text></g>
-        ${dots}
+        <g class="overlay"></g>
       </svg>
       <div class="view-toggle">${Object.entries(VIEWS).map(([k, vv]) => `<button type="button" class="chip" data-view="${k}" aria-pressed="${state.view === k}">${vv.label}</button>`).join("")}</div>
+      <div class="zoom-ctl" role="group" aria-label="地図の拡大・縮小">
+        <button type="button" data-zoom="in" aria-label="拡大">＋</button>
+        <button type="button" data-zoom="out" aria-label="縮小">−</button>
+        <button type="button" class="reset" data-zoom="reset" aria-label="全体を表示">全体</button>
+      </div>
       <span class="attrib">地理院タイル（淡色）</span>
     </div>
-    <p class="note">点を押すと、その場所の説明が出ます。点線の円は地区で、地区の中で一番高いレベルの色で塗っています（測った地点の値から決めたもので、赤潮の範囲を測ったものではありません）。地点の位置は仮です。</p>
+    <p class="note">地図は「＋」「−」か、2本指で広げる・つまむと拡大・縮小できます。拡大中は指1本で地図を動かせます。点を押すと、その場所の説明が出ます。点線の円は地区で、地区の中で一番高いレベルの色で塗っています（測った地点の値から決めたもので、赤潮の範囲を測ったものではありません）。地点の位置は仮です。</p>
     <div class="section-head"><h2>地区ごとの状況（${depthName(state.depth)}）</h2></div>
     <div class="unplaced">${areaRows}</div>
     ${unplaced.length ? `<div class="section-head"><h2>地図に載せていない場所</h2><span class="note">${unplaced.length} か所（位置を確認中）</span></div>
       <div class="unplaced">${unplaced.map((s) => { const c = at(s); return `<button type="button" class="row" data-key="${esc(s.key)}"><span class="sw" style="background:${c.value !== null ? levelColor(c.level) : "var(--lv-na)"}"></span>${esc(s.name)}<span class="tag">${c.value !== null && c.level ? PLAIN[c.level] : "なし"}</span><span class="v">${fmtValue(c.value)}</span></button>`; }).join("")}</div>` : ""}`;
+  drawMap();
 }
+
+// ---- 地図の拡大・縮小（＋−ボタン、2本指、拡大中の指1本・マウスでの移動）----
+let gesture = null; // { type: "pinch", ... } | { type: "pan", ... }
+let suppressTap = false; // 指を動かしたあとの「押した」扱いを止める
+let drawQueued = false;
+
+function queueDraw() {
+  if (drawQueued) return;
+  drawQueued = true;
+  requestAnimationFrame(() => { drawQueued = false; drawMap(); });
+}
+
+function zoomBy(factor) {
+  const v = currentView();
+  setZoom(state.zoom.k * factor, v.x + v.w / 2, v.y + v.h / 2);
+  drawMap();
+}
+
+// 画面上の位置 → 地図の座標
+function toMap(svg, clientX, clientY) {
+  const rect = svg.getBoundingClientRect(), v = currentView();
+  return { x: v.x + ((clientX - rect.left) / rect.width) * v.w, y: v.y + ((clientY - rect.top) / rect.height) * v.h };
+}
+
+function startPinch(svg, a, b) {
+  const mid = { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+  gesture = { type: "pinch", svg, k0: state.zoom.k, dist0: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1, anchor: toMap(svg, mid.x, mid.y) };
+}
+
+// 2本指の真ん中にあった場所が指の下に来るようにしながら倍率を変える（2本指のまま動かすと地図も動く）
+function movePinch(svg, a, b) {
+  const rect = svg.getBoundingClientRect(), base = baseView();
+  const k = clamp(gesture.k0 * (Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / gesture.dist0), 1, ZOOM_MAX);
+  const w = base.w / k, h = base.h / k;
+  const fx = ((a.clientX + b.clientX) / 2 - rect.left) / rect.width, fy = ((a.clientY + b.clientY) / 2 - rect.top) / rect.height;
+  setZoom(k, gesture.anchor.x - fx * w + w / 2, gesture.anchor.y - fy * h + h / 2);
+  suppressTap = true;
+  queueDraw();
+}
+
+function startPan(svg, p) {
+  const rect = svg.getBoundingClientRect(), v = currentView();
+  gesture = { type: "pan", svg, x0: p.clientX, y0: p.clientY, cx0: v.x + v.w / 2, cy0: v.y + v.h / 2, scale: v.w / rect.width };
+}
+
+function movePan(p) {
+  const dx = p.clientX - gesture.x0, dy = p.clientY - gesture.y0;
+  if (Math.hypot(dx, dy) > TAP_SLOP) suppressTap = true;
+  setZoom(state.zoom.k, gesture.cx0 - dx * gesture.scale, gesture.cy0 - dy * gesture.scale);
+  queueDraw();
+}
+
+const mapScreen = document.getElementById("s-map");
+mapScreen.addEventListener("touchstart", (e) => {
+  const svg = e.target.closest(".mapbox svg");
+  if (!svg) return;
+  if (e.touches.length === 1) suppressTap = false;
+  if (e.touches.length === 2) startPinch(svg, e.touches[0], e.touches[1]);
+  else if (e.touches.length === 1 && state.zoom.k > 1) startPan(svg, e.touches[0]);
+}, { passive: true });
+// 指の下の点は描き直しで入れ替わるので、地図の要素は始めたときに覚えたものを使う
+mapScreen.addEventListener("touchmove", (e) => {
+  if (!gesture) return;
+  if (gesture.type === "pinch" && e.touches.length === 2) { e.preventDefault(); movePinch(gesture.svg, e.touches[0], e.touches[1]); }
+  else if (gesture.type === "pan" && e.touches.length === 1) { e.preventDefault(); movePan(e.touches[0]); }
+}, { passive: false });
+mapScreen.addEventListener("touchend", (e) => {
+  const svg = gesture?.svg;
+  gesture = null;
+  // 2本指から1本指になったら、拡大中ならそのまま移動に切り替える
+  if (svg && e.touches.length === 1 && state.zoom.k > 1) startPan(svg, e.touches[0]);
+});
+mapScreen.addEventListener("touchcancel", () => { gesture = null; });
+// iPhone の Safari がページ全体を拡大しないようにする
+mapScreen.addEventListener("gesturestart", (e) => { if (e.target.closest(".mapbox")) e.preventDefault(); });
+// パソコン: 拡大中はマウスで地図をつかんで動かせる
+mapScreen.addEventListener("pointerdown", (e) => {
+  const svg = e.target.closest(".mapbox svg");
+  if (!svg || e.pointerType !== "mouse" || state.zoom.k <= 1) return;
+  suppressTap = false;
+  startPan(svg, e);
+  const move = (ev) => movePan(ev);
+  const up = () => { gesture = null; window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", up);
+});
 
 function renderSimilar() {
   const weights = [["赤潮が出ている地点の並び", 40], ["風向・風速（アメダス阿久根）", 25], ["潮（大潮・小潮、潮位差）", 20], ["気温・水温", 15]];
@@ -451,12 +597,14 @@ function render() {
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button, .dot");
   if (!t) return;
+  if (suppressTap && t.classList.contains("dot")) { suppressTap = false; return; }
+  if (t.dataset.zoom) return t.dataset.zoom === "reset" ? (state.zoom = ZOOM_NONE, drawMap()) : zoomBy(t.dataset.zoom === "in" ? ZOOM_STEP : 1 / ZOOM_STEP);
   if (t.id === "close") return closeSheet();
   if (t.id === "prev" || t.id === "next") { state.dayIndex += t.id === "prev" ? -1 : 1; closeSheet(); return render(); }
   if (t.dataset.tab) { state.tab = t.dataset.tab; closeSheet(); window.scrollTo(0, 0); return render(); }
   if (t.dataset.depth) { state.depth = t.dataset.depth; return render(); }
   if (t.dataset.help) { state.help = !state.help; return render(); }
-  if (t.dataset.view) { state.view = t.dataset.view; return render(); }
+  if (t.dataset.view) { state.view = t.dataset.view; state.zoom = ZOOM_NONE; return render(); }
   if (t.dataset.filter) { state.filter = t.dataset.filter; return render(); }
   if (t.dataset.day) { state.dayIndex = Number(t.dataset.day); state.tab = "today"; return render(); }
   if (t.dataset.key) return openSheet(t.dataset.key);
