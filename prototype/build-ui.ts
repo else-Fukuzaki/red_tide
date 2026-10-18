@@ -132,6 +132,14 @@ const data = { days: viewDays, workplace: draft.workplace, thresholds, areaGroup
 const html = readFileSync("prototype/ui-template.html", "utf8")
   .replace("/*DATA*/null", JSON.stringify(data))
   .replace("/*TILES*/null", JSON.stringify(tiles));
-mkdirSync("prototype/dist", { recursive: true });
+// Artifact 公開時は文書の骨組みが自動で付くが、VPS などにそのまま置く版には自分で付ける
+const STANDALONE_HEAD = `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>body { margin: 0; }</style></head><body>
+`;
+mkdirSync("prototype/dist/standalone", { recursive: true });
 writeFileSync("prototype/dist/akashio-ui.html", html);
+writeFileSync("prototype/dist/standalone/index.html", `${STANDALONE_HEAD}${html}\n</body></html>\n`);
 process.stdout.write(`days ${viewDays.length}, stations ${allKeys.size}, tiles ${tiles.length}, html ${(html.length / 1024).toFixed(0)} KB\n`);
