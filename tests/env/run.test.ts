@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { dailyUrl } from "../../src/env/amedas";
 import { envDir, writeEnvDay } from "../../src/env/files";
 import { runEnv, type EnvDeps } from "../../src/env/run";
+import { tideUrl } from "../../src/env/tide";
 import type { FetchLike } from "../../src/ingest/blog";
 import { dataPaths } from "../../src/ingest/files";
 import type { EnvDayFile } from "../../src/types";
@@ -67,6 +68,14 @@ describe("runEnv", () => {
     expect(new Set(fetchFn.urls).size).toBe(fetchFn.urls.length);
     expect(sleep).toHaveBeenCalledTimes(fetchFn.urls.length - 1);
     expect(sleep).toHaveBeenCalledWith(1000);
+  });
+
+  it("同じ月の観測日が2つあっても、日ごとのページと潮位表は1度だけ取る", async () => {
+    await addObservationDays(["2026-06-21", "2026-06-22"]); // 2026-06-21 の時間ごとのページなどは保存していない → その分は error
+    const fetchFn = fakeFetch(savedResponses());
+    await runEnv(deps(fetchFn));
+    expect(fetchFn.urls.filter((url) => url === dailyUrl(2026, 6))).toHaveLength(1);
+    expect(fetchFn.urls.filter((url) => url === tideUrl(2026))).toHaveLength(1);
   });
 
   it("取れなかったデータ源を errors に返し、ログに出す", async () => {
