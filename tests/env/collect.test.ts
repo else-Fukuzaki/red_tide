@@ -3,6 +3,8 @@ import { dailyUrl, hourlyUrl } from "../../src/env/amedas";
 import { collectEnvDay, type GetText } from "../../src/env/collect";
 import { marineUrl } from "../../src/env/marine";
 import { oisstUrl } from "../../src/env/oisst";
+import { tideUrl } from "../../src/env/tide";
+import { loadFixture } from "../helpers";
 import { savedResponses } from "./sources";
 
 const FETCHED_AT = "2026-06-23T10:00:00.000Z";
@@ -72,5 +74,24 @@ describe("collectEnvDay", () => {
     const gone = new Map(savedResponses());
     gone.delete(oisstUrl("2021-07-07"));
     expect((await collectEnvDay("2021-07-07", getFrom(gone), FETCHED_AT)).seaTemp.status).toBe("error");
+  });
+
+  it("風の値がある時間が足りなければ wind は missing", async () => {
+    // 19:00 JST の実行では 18 時間分しか無いので、19〜24 時の行を消して真似る
+    const html = loadFixture("env/amedas-hourly-2026-06-22.html").replace(
+      /<tr[^>]*><td[^>]*>(?:19|2[0-4])<\/td>.*<\/tr>\n?/g,
+      "",
+    );
+    const responses = new Map(savedResponses());
+    responses.set(hourlyUrl("2026-06-22"), html);
+    const day = await collectEnvDay("2026-06-22", getFrom(responses), FETCHED_AT);
+    expect(day.wind).toEqual({ status: "missing", message: "風の値がある時間が足りない", data: null });
+  });
+
+  it("潮位表にその日の行が無ければ tide は missing", async () => {
+    const responses = new Map(savedResponses());
+    responses.set(tideUrl(2026), loadFixture("env/tide-ZJ-2026.txt").split("\n")[0] ?? ""); // 2026-01-01 の行だけ
+    const day = await collectEnvDay("2026-06-22", getFrom(responses), FETCHED_AT);
+    expect(day.tide).toEqual({ status: "missing", message: "この日の行が無い", data: null });
   });
 });
