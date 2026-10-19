@@ -1,0 +1,95 @@
+{
+  "date": "2024-06-06",
+  "fetchedAt": "2026-10-19T05:26:41.958Z",
+  "moon": {
+    "age": 29,
+    "tideName": "spring"
+  },
+  "weather": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "airTempMean": 20.4,
+      "airTempMax": 24.1,
+      "airTempMin": 17.7,
+      "precipitationMm": 6.5,
+      "sunshineHours": 0
+    }
+  },
+  "wind": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "u": -1.49,
+      "v": -0.55,
+      "meanSpeed": 1.79,
+      "hours": 24
+    }
+  },
+  "tide": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "hourlyCm": [
+        135,
+        116,
+        118,
+        142,
+        182,
+        225,
+        256,
+        265,
+        248,
+        207,
+        151,
+        90,
+        38,
+        7,
+        4,
+        32,
+        84,
+        150,
+        211,
+        255,
+        275,
+        270,
+        244,
+        205
+      ],
+      "highs": [
+        {
+          "time": "06:51",
+          "cm": 265
+        },
+        {
+          "time": "20:17",
+          "cm": 276
+        }
+      ],
+      "lows": [
+        {
+          "time": "01:25",
+          "cm": 114
+        },
+        {
+          "time": "13:36",
+          "cm": 2
+        }
+      ],
+      "rangeCm": 274
+    }
+  },
+  "seaTemp": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "celsius": 21.23,
+      "source": "open-meteo"
+    }
+  },
+  "current": {
+    "status": "missing",
+    "message": "潮流の値が無い（Open-Meteo は 2022-01-01 から）",
+    "data": null
+  }
+}

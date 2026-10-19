@@ -1,0 +1,143 @@
+{
+  "date": "2024-06-05",
+  "fetchedAt": "2026-10-19T05:26:39.409Z",
+  "moon": {
+    "age": 28,
+    "tideName": "middle"
+  },
+  "weather": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "airTempMean": 20.9,
+      "airTempMax": 26.6,
+      "airTempMin": 16.7,
+      "precipitationMm": 0,
+      "sunshineHours": 8.9
+    }
+  },
+  "wind": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "u": -0.89,
+      "v": -0.56,
+      "meanSpeed": 2.59,
+      "hours": 24
+    }
+  },
+  "tide": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "hourlyCm": [
+        113,
+        111,
+        131,
+        168,
+        211,
+        247,
+        263,
+        254,
+        221,
+        170,
+        111,
+        58,
+        22,
+        12,
+        30,
+        76,
+        137,
+        198,
+        246,
+        270,
+        270,
+        248,
+        210,
+        169
+      ],
+      "highs": [
+        {
+          "time": "06:10",
+          "cm": 263
+        },
+        {
+          "time": "19:29",
+          "cm": 273
+        }
+      ],
+      "lows": [
+        {
+          "time": "00:35",
+          "cm": 109
+        },
+        {
+          "time": "12:52",
+          "cm": 11
+        }
+      ],
+      "rangeCm": 262
+    }
+  },
+  "seaTemp": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "celsius": 21.35,
+      "source": "open-meteo"
+    }
+  },
+  "current": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "hourly": [
+        {
+          "hour": 0,
+          "speedMs": 0.11,
+          "towardDeg": 270
+        },
+        {
+          "hour": 1,
+          "speedMs": 0.11,
+          "towardDeg": 270
+        },
+        {
+          "hour": 2,
+          "speedMs": 0.11,
+          "towardDeg": 270
+        },
+        {
+          "hour": 3,
+          "speedMs": 0.06,
+          "towardDeg": 270
+        },
+        {
+          "hour": 4,
+          "speedMs": 0.06,
+          "towardDeg": 270
+        },
+        {
+          "hour": 5,
+          "speedMs": 0.08,
+          "towardDeg": 225
+        },
+        {
+          "hour": 6,
+          "speedMs": 0.08,
+          "towardDeg": 225
+        },
+        {
+          "hour": 7,
+          "speedMs": 0.08,
+          "towardDeg": 225
+        },
+        {
+          "hour": 8,
+          "speedMs": 0.08,
+          "towardDeg": 225
+        }
+      ]
+    }
+  }
+}

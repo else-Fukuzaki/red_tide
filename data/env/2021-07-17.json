@@ -1,0 +1,95 @@
+{
+  "date": "2021-07-17",
+  "fetchedAt": "2026-10-19T05:31:07.377Z",
+  "moon": {
+    "age": 7.1,
+    "tideName": "neap"
+  },
+  "weather": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "airTempMean": 23.4,
+      "airTempMax": 26,
+      "airTempMin": 21.3,
+      "precipitationMm": 4,
+      "sunshineHours": 0.6
+    }
+  },
+  "wind": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "u": -1.79,
+      "v": -0.45,
+      "meanSpeed": 2.06,
+      "hours": 24
+    }
+  },
+  "tide": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "hourlyCm": [
+        252,
+        252,
+        235,
+        205,
+        171,
+        139,
+        116,
+        109,
+        118,
+        142,
+        174,
+        204,
+        223,
+        227,
+        217,
+        195,
+        165,
+        135,
+        112,
+        103,
+        111,
+        135,
+        170,
+        206
+      ],
+      "highs": [
+        {
+          "time": "00:28",
+          "cm": 255
+        },
+        {
+          "time": "12:49",
+          "cm": 228
+        }
+      ],
+      "lows": [
+        {
+          "time": "06:57",
+          "cm": 109
+        },
+        {
+          "time": "19:03",
+          "cm": 103
+        }
+      ],
+      "rangeCm": 152
+    }
+  },
+  "seaTemp": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "celsius": 27.31,
+      "source": "oisst"
+    }
+  },
+  "current": {
+    "status": "missing",
+    "message": "潮流の値が無い（Open-Meteo は 2022-01-01 から）",
+    "data": null
+  }
+}

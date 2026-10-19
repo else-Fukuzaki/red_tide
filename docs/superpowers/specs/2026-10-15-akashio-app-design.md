@@ -84,7 +84,7 @@ config/stations.json          地点名・表記ゆれの対応・座標（仮�
 config/similarity.json        似た過去日の検索の重み・しきい値・期間
 data/raw/entry-NNN.html       記事の元 HTML（再解析用）
 data/observations/YYYY-MM-DD.json   日ごとの観測
-data/env/YYYY-MM-DD.json      日ごとの環境データ
+data/env/YYYY-MM-DD.json      観測日ごとの環境データ（5章「保存する形」）。npm run env が作る
 data/similar/YYYY-MM-DD.json  その日を基準にした似た過去日（最大3件）
 data/index.json               最終取り込み日時、日付一覧、最新日の要約
 reports/corpus-baseline.json  全記事の回帰チェックの基準（記事ごとの読めた件数・要確認件数）
@@ -134,6 +134,22 @@ reports/corpus-baseline.json  全記事の回帰チェックの基準（記事�
 
 - 潮流: 2022-01-01 より前の観測日 21 日は値が無い。似た過去日では潮流を使わない（7章の項目に潮流は無い）ので、地図の矢印だけが出ない
 - 水温: 2022-11-23 より前の観測日 43 日は Open-Meteo に値が無く、NOAA OISST で埋める。どちらの値かを保存し、画面では出どころを示す
+
+### 保存する形（`src/types.ts` の `EnvDayFile`）
+
+```
+date, fetchedAt
+moon     { age, tideName }                         正午の月齢と潮名（spring 大潮 / middle 中潮 / neap 小潮 / long 長潮 / young 若潮。目安）
+weather  { status, message, data: { airTempMean, airTempMax, airTempMin, precipitationMm, sunshineHours } }
+wind     { status, message, data: { u, v, meanSpeed, hours } }   日平均の風ベクトル（風が吹いていく向き、m/s）
+tide     { status, message, data: { hourlyCm[24], highs[], lows[], rangeCm } }
+seaTemp  { status, message, data: { celsius, source: "open-meteo" | "oisst" } }
+current  { status, message, data: { hourly: [{ hour, speedMs, towardDeg }] } }   流れていく向き
+```
+
+- `status`: `ok` / `missing`（データ源にその日の値が無い）/ `error`（取得・解析に失敗）
+- 取る日: ファイルが無い観測日、直近3日（今日を含む）、前回 `error` があった日。どのデータ源にも1秒に1件
+- 潮名は正午（日本時間）の月齢の整数部から決める（大潮 0〜2・14〜17・29、中潮 3〜6・12・13・18〜21・27・28、小潮 7〜9・22〜24、長潮 10・25、若潮 11・26。日本水路協会 海洋情報研究センターの方式による目安）
 
 ## 6. 画面（スマホ縦優先）
 
@@ -249,6 +265,7 @@ GitHub Actions の取り込みのあとに、全観測日について計算し�
 - **初回の過去データ取り込み**: 一度だけ全記事を取得。1秒に1件程度の間隔で、ブログに負担をかけない
 - **利用者の追加・削除**: Cloudflare Zero Trust の Access ポリシーでメールアドレスを登録・削除。手順は `docs/operations.md` に書く
 - **作り直し**: `npm run rebuild` は、保存済みの HTML から `data/observations` と `data/index.json` を、ブログへアクセスせずに作り直す。パーサや地点名の置き換え表を変えたあとに使う
+- **環境データ**: `npm run env` が観測日ごとの環境データを取って `data/env/` に保存する（毎日の取り込みのあとに Actions が実行）。取り直したい日はそのファイルを消してから実行する
 - **回帰チェック**: `npm run corpus:check` は、パーサが `reports/corpus-baseline.json` の基準より悪化していないか確認する
 - **しきい値・地点座標の変更**: `config/thresholds.json` / `config/stations.json` を編集して反映
 - **似た過去日の重み・しきい値の変更**: `config/similarity.json` を編集して反映（全日を計算し直す）

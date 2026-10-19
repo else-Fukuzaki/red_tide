@@ -1,0 +1,218 @@
+{
+  "date": "2026-06-11",
+  "fetchedAt": "2026-10-19T05:30:20.214Z",
+  "moon": {
+    "age": 25.3,
+    "tideName": "long"
+  },
+  "weather": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "airTempMean": 22.2,
+      "airTempMax": 26.8,
+      "airTempMin": 17.6,
+      "precipitationMm": 0,
+      "sunshineHours": 10.1
+    }
+  },
+  "wind": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "u": 0.79,
+      "v": -0.3,
+      "meanSpeed": 2.58,
+      "hours": 24
+    }
+  },
+  "tide": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "hourlyCm": [
+        155,
+        186,
+        216,
+        235,
+        239,
+        226,
+        197,
+        159,
+        120,
+        88,
+        71,
+        73,
+        93,
+        128,
+        169,
+        205,
+        228,
+        234,
+        223,
+        199,
+        169,
+        141,
+        123,
+        120
+      ],
+      "highs": [
+        {
+          "time": "03:44",
+          "cm": 239
+        },
+        {
+          "time": "16:50",
+          "cm": 235
+        }
+      ],
+      "lows": [
+        {
+          "time": "10:24",
+          "cm": 69
+        },
+        {
+          "time": "22:43",
+          "cm": 119
+        }
+      ],
+      "rangeCm": 170
+    }
+  },
+  "seaTemp": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "celsius": 24.02,
+      "source": "open-meteo"
+    }
+  },
+  "current": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "hourly": [
+        {
+          "hour": 0,
+          "speedMs": 0.06,
+          "towardDeg": 0
+        },
+        {
+          "hour": 1,
+          "speedMs": 0.06,
+          "towardDeg": 0
+        },
+        {
+          "hour": 2,
+          "speedMs": 0.06,
+          "towardDeg": 0
+        },
+        {
+          "hour": 3,
+          "speedMs": 0,
+          "towardDeg": 90
+        },
+        {
+          "hour": 4,
+          "speedMs": 0,
+          "towardDeg": 90
+        },
+        {
+          "hour": 5,
+          "speedMs": 0.06,
+          "towardDeg": 270
+        },
+        {
+          "hour": 6,
+          "speedMs": 0.06,
+          "towardDeg": 270
+        },
+        {
+          "hour": 7,
+          "speedMs": 0.06,
+          "towardDeg": 270
+        },
+        {
+          "hour": 8,
+          "speedMs": 0.06,
+          "towardDeg": 270
+        },
+        {
+          "hour": 9,
+          "speedMs": 0.06,
+          "towardDeg": 270
+        },
+        {
+          "hour": 10,
+          "speedMs": 0.08,
+          "towardDeg": 315
+        },
+        {
+          "hour": 11,
+          "speedMs": 0.08,
+          "towardDeg": 315
+        },
+        {
+          "hour": 12,
+          "speedMs": 0.08,
+          "towardDeg": 315
+        },
+        {
+          "hour": 13,
+          "speedMs": 0.11,
+          "towardDeg": 0
+        },
+        {
+          "hour": 14,
+          "speedMs": 0.11,
+          "towardDeg": 27
+        },
+        {
+          "hour": 15,
+          "speedMs": 0.17,
+          "towardDeg": 56
+        },
+        {
+          "hour": 16,
+          "speedMs": 0.17,
+          "towardDeg": 72
+        },
+        {
+          "hour": 17,
+          "speedMs": 0.17,
+          "towardDeg": 72
+        },
+        {
+          "hour": 18,
+          "speedMs": 0.14,
+          "towardDeg": 90
+        },
+        {
+          "hour": 19,
+          "speedMs": 0.17,
+          "towardDeg": 108
+        },
+        {
+          "hour": 20,
+          "speedMs": 0.17,
+          "towardDeg": 108
+        },
+        {
+          "hour": 21,
+          "speedMs": 0.11,
+          "towardDeg": 117
+        },
+        {
+          "hour": 22,
+          "speedMs": 0.14,
+          "towardDeg": 135
+        },
+        {
+          "hour": 23,
+          "speedMs": 0.14,
+          "towardDeg": 135
+        }
+      ]
+    }
+  }
+}

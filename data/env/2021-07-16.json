@@ -1,0 +1,91 @@
+{
+  "date": "2021-07-16",
+  "fetchedAt": "2026-10-19T05:19:33.893Z",
+  "moon": {
+    "age": 6.1,
+    "tideName": "middle"
+  },
+  "weather": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "airTempMean": 24.1,
+      "airTempMax": 27.4,
+      "airTempMin": 21.7,
+      "precipitationMm": 0,
+      "sunshineHours": 0.1
+    }
+  },
+  "wind": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "u": -1.77,
+      "v": -0.71,
+      "meanSpeed": 2.2,
+      "hours": 24
+    }
+  },
+  "tide": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "hourlyCm": [
+        260,
+        246,
+        217,
+        181,
+        147,
+        123,
+        114,
+        123,
+        148,
+        183,
+        215,
+        235,
+        238,
+        223,
+        195,
+        157,
+        120,
+        92,
+        80,
+        88,
+        115,
+        156,
+        200,
+        234
+      ],
+      "highs": [
+        {
+          "time": "11:40",
+          "cm": 239
+        }
+      ],
+      "lows": [
+        {
+          "time": "06:01",
+          "cm": 114
+        },
+        {
+          "time": "18:08",
+          "cm": 80
+        }
+      ],
+      "rangeCm": 159
+    }
+  },
+  "seaTemp": {
+    "status": "ok",
+    "message": null,
+    "data": {
+      "celsius": 27.36,
+      "source": "oisst"
+    }
+  },
+  "current": {
+    "status": "missing",
+    "message": "潮流の値が無い（Open-Meteo は 2022-01-01 から）",
+    "data": null
+  }
+}
