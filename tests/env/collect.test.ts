@@ -40,6 +40,15 @@ describe("collectEnvDay", () => {
     expect(day.current).toEqual({ status: "missing", message: "潮流の値が無い（Open-Meteo は 2022-01-01 から）", data: null });
   });
 
+  it("2022-01-01 以降で潮流が全部 null の日は、この日の値が無いと書く", async () => {
+    const marine = JSON.parse(loadFixture("env/marine-2026-06-22.json"));
+    marine.hourly.ocean_current_velocity = Array.from({ length: 24 }, () => null);
+    const responses = new Map(savedResponses());
+    responses.set(marineUrl("2026-06-22"), JSON.stringify(marine));
+    const day = await collectEnvDay("2026-06-22", getFrom(responses), FETCHED_AT);
+    expect(day.current).toEqual({ status: "missing", message: "Open-Meteo にこの日の潮流の値が無い", data: null });
+  });
+
   it("取れないデータ源だけ error にし、他は保存する", async () => {
     const responses = new Map(savedResponses());
     responses.delete(hourlyUrl("2026-06-22"));

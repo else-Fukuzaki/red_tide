@@ -74,6 +74,15 @@ function oisstSection(date: string, get: GetText): Promise<EnvSection<SeaTempDay
   });
 }
 
+// Open-Meteo の潮流はこの日から。これより前は値が無くて当然で、これ以降の欠けは Open-Meteo 側の穴（2024-06-06〜08 など）
+const OPEN_METEO_CURRENT_FROM = "2022-01-01";
+
+function missingCurrent(date: string): EnvSection<CurrentDay> {
+  return missing<CurrentDay>(
+    date < OPEN_METEO_CURRENT_FROM ? `潮流の値が無い（Open-Meteo は ${OPEN_METEO_CURRENT_FROM} から）` : "Open-Meteo にこの日の潮流の値が無い",
+  );
+}
+
 async function seaSections(date: string, get: GetText): Promise<SeaSections> {
   let marine: MarineDay;
   try {
@@ -84,8 +93,7 @@ async function seaSections(date: string, get: GetText): Promise<SeaSections> {
   }
   const seaTemp =
     marine.seaTemp === null ? await oisstSection(date, get) : ok<SeaTempDay>({ celsius: marine.seaTemp, source: "open-meteo" });
-  const current =
-    marine.currents.length > 0 ? ok({ hourly: marine.currents }) : missing<CurrentDay>("潮流の値が無い（Open-Meteo は 2022-01-01 から）");
+  const current = marine.currents.length > 0 ? ok({ hourly: marine.currents }) : missingCurrent(date);
   return { seaTemp, current };
 }
 
