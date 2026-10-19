@@ -47,6 +47,15 @@ export async function listRawEntryNos(rawDir: string): Promise<number[]> {
     .sort((a, b) => a - b);
 }
 
+// 日別ファイルがある観測日（古い順）
+export async function listObservationDates(observationsDir: string): Promise<string[]> {
+  const names = await listFiles(observationsDir);
+  return names
+    .filter((name) => DAY_FILE.test(name))
+    .map((name) => name.slice(0, -".json".length))
+    .sort();
+}
+
 export async function readRaw(rawDir: string, entryNo: number): Promise<string> {
   return readFile(join(rawDir, rawFileName(entryNo)), "utf8");
 }

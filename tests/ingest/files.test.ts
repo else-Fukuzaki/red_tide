@@ -2,7 +2,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile, mkdir } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { dataPaths, listRawEntryNos, rawFileName, readRaw, writeOutputs, writeRaw } from "../../src/ingest/files";
+import { dataPaths, listObservationDates, listRawEntryNos, rawFileName, readRaw, writeOutputs, writeRaw } from "../../src/ingest/files";
 import type { DayFile } from "../../src/types";
 
 let dataDir = "";
@@ -82,5 +82,15 @@ describe("writeOutputs", () => {
     await writeOutputs(paths, [day("2026-06-22")], { generatedAt: "t", latestDate: null, dates: [] });
 
     expect((await readFile(join(paths.observationsDir, "2026-06-22.json"), "utf8")).endsWith("}\n")).toBe(true);
+  });
+});
+
+describe("listObservationDates", () => {
+  it("日別ファイルの日付を古い順に返し、ほかのファイルは無視する。フォルダが無ければ空", async () => {
+    const dir = dataPaths(dataDir).observationsDir;
+    expect(await listObservationDates(dir)).toEqual([]);
+    await mkdir(dir, { recursive: true });
+    await Promise.all(["2026-06-22.json", "2021-07-07.json", "index.json", "2026-06-21.txt"].map((name) => writeFile(join(dir, name), "{}")));
+    expect(await listObservationDates(dir)).toEqual(["2021-07-07", "2026-06-22"]);
   });
 });
