@@ -1,0 +1,3 @@
+time,zlev,latitude,longitude,sst
+UTC,m,degrees_north,degrees_east,degree_C
+2021-07-07T12:00:00Z,0.0,32.125,130.125,26.85
