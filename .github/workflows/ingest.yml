@@ -15,7 +15,7 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30 # 環境データの初回（約460件を1秒間隔）を含めても収まるように
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -28,6 +28,10 @@ jobs:
         id: ingest
         continue-on-error: true # 失敗してもデータは書いているので commit してから失敗させる
         run: npm run ingest
+      - name: 環境データ取得
+        id: env
+        continue-on-error: true # 取れなかったデータ源があっても、取れた分は commit する
+        run: npm run env
       - name: データを commit
         run: |
           git config user.name "github-actions[bot]"
@@ -36,10 +40,10 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"
           else
-            git commit -m "data: ブログ取り込み $(TZ=Asia/Tokyo date +%F)"
+            git commit -m "data: ブログ取り込み・環境データ $(TZ=Asia/Tokyo date +%F)"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
       - name: 取り込みの失敗を通知（GitHub の失敗メール）
-        if: always() && steps.ingest.outcome == 'failure'
+        if: always() && (steps.ingest.outcome == 'failure' || steps.env.outcome == 'failure')
         run: exit 1
