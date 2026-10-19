@@ -33,6 +33,20 @@ describe("parseMarine", () => {
     expect(day.seaTemp).toBeNull();
   });
 
+  it("時刻の形が違う応答は失敗させる", () => {
+    const none = [null];
+    expect(() =>
+      parseMarine({ hourly: { time: ["2026-06-22 00:00"], sea_surface_temperature: none, ocean_current_velocity: none, ocean_current_direction: none } }),
+    ).toThrow();
+  });
+
+  it("時刻と値の数が合わない応答は失敗させる", () => {
+    const time = ["2026-06-22T00:00", "2026-06-22T01:00"];
+    expect(() =>
+      parseMarine({ hourly: { time, sea_surface_temperature: [25, 25], ocean_current_velocity: [1], ocean_current_direction: [90, 90] } }),
+    ).toThrow("時刻と値の数が合わない");
+  });
+
   it("形の違う応答は失敗させる", () => {
     expect(() => parseMarine({ error: true, reason: "x" })).toThrow();
   });

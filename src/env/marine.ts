@@ -11,12 +11,17 @@ const KMH_PER_MS = 3.6;
 
 const nullableNumbers = z.array(z.number().nullable());
 const marineSchema = z.object({
-  hourly: z.object({
-    time: z.array(z.string()),
-    sea_surface_temperature: nullableNumbers,
-    ocean_current_velocity: nullableNumbers, // km/h
-    ocean_current_direction: nullableNumbers, // 流れていく向き（北 0°、時計回り）
-  }),
+  hourly: z
+    .object({
+      time: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)),
+      sea_surface_temperature: nullableNumbers,
+      ocean_current_velocity: nullableNumbers, // km/h
+      ocean_current_direction: nullableNumbers, // 流れていく向き（北 0°、時計回り）
+    })
+    .refine(
+      (h) => [h.sea_surface_temperature, h.ocean_current_velocity, h.ocean_current_direction].every((values) => values.length === h.time.length),
+      "時刻と値の数が合わない",
+    ),
 });
 
 export interface MarineDay {
