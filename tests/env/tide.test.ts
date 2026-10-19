@@ -36,7 +36,11 @@ describe("parseTideYear", () => {
     expect(() => parseTideYear(broken)).toThrow("潮位表の 1 桁目から読めない");
   });
 
-  it("短い行は無視する", () => {
-    expect(parseTideYear("\n短い行\n").size).toBe(0);
+  it("空行は無視する", () => {
+    expect(parseTideYear("\n\n").size).toBe(0);
+  });
+
+  it("途中で切れた行は黙って捨てずに失敗させる", () => {
+    expect(() => parseTideYear("\n短い行\n")).toThrow("潮位表の行が短い");
   });
 });

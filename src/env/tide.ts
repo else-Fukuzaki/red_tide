@@ -43,7 +43,10 @@ function tideDay(line: string): TideDay {
 // 1年分の潮位表（1日1行、固定幅）→ 日付ごとの潮位
 // 1〜72桁: 0〜23時の潮位（cm）、73〜78桁: 年（下2桁）月日、79〜80桁: 地点記号、81〜108桁: 満潮、109〜136桁: 干潮
 export function parseTideYear(text: string): ReadonlyMap<string, TideDay> {
-  const lines = text.split(/\r?\n/).filter((line) => line.length >= LINE_LENGTH);
+  const lines = text.split(/\r?\n/).filter((line) => line.trim() !== "");
+  for (const line of lines) {
+    if (line.length < LINE_LENGTH) throw new Error(`潮位表の行が短い（${line.length} 文字）: "${line.slice(0, 20)}"`);
+  }
   return new Map(
     lines.map((line) => {
       const date = `20${pad2(field(line, 72, 2))}-${pad2(field(line, 74, 2))}-${pad2(field(line, 76, 2))}`;
