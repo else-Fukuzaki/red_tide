@@ -44,6 +44,12 @@ export function parseValue(cell: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+// 風向の欄にも数値と同じ印が付く（上の「値欄の情報」と同じ扱い）。")" は印を外して使い、"]"・"×"・"#"・"///" は使えないので空にする
+export function parseDirection(cell: string): string {
+  if (/[\]×#]|\/\/\//.test(cell)) return "";
+  return cell.replace(/\s*\)$/, "");
+}
+
 function weatherOf(cells: readonly string[]): WeatherDay {
   const value = (column: number): number | null => parseValue(cells[column] ?? "");
   return {
@@ -65,7 +71,7 @@ export function parseDaily(html: string, year: number, month: number): ReadonlyM
 export function parseHourlyWind(html: string): HourlyWind[] {
   return tableRows(html, TABLE_ID)
     .filter((cells) => cells.length > HOURLY_DIRECTION && /^\d{1,2}$/.test(cells[0] ?? ""))
-    .map((cells) => ({ hour: Number(cells[0]), speed: parseValue(cells[HOURLY_SPEED] ?? ""), direction: cells[HOURLY_DIRECTION] ?? "" }));
+    .map((cells) => ({ hour: Number(cells[0]), speed: parseValue(cells[HOURLY_SPEED] ?? ""), direction: parseDirection(cells[HOURLY_DIRECTION] ?? "") }));
 }
 
 // 日平均の風ベクトル（風が吹いていく向き）。静穏は 0 として数える

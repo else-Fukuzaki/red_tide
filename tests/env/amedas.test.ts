@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dailyUrl, hourlyUrl, parseDaily, parseHourlyWind, parseValue, windVector, type HourlyWind } from "../../src/env/amedas";
+import { dailyUrl, hourlyUrl, parseDaily, parseDirection, parseHourlyWind, parseValue, windVector, type HourlyWind } from "../../src/env/amedas";
 import { loadFixture } from "../helpers";
 
 describe("URL", () => {
@@ -42,7 +42,30 @@ describe("parseDaily", () => {
   });
 });
 
+describe("parseDirection", () => {
+  it.each([
+    ["北西", "北西"],
+    ["北西 )", "北西"], // 準正常値は使う
+    ["北西)", "北西"],
+    ["静穏", "静穏"],
+    ["南 ]", ""], // 資料不足値
+    ["北 ×", ""], // 欠測
+    ["#", ""], // 疑問値
+    ["///", ""], // 観測なし
+    ["", ""],
+  ])("%j → %j", (cell, expected) => {
+    expect(parseDirection(cell)).toBe(expected);
+  });
+});
+
 describe("parseHourlyWind / windVector", () => {
+  it("風向の印を読み替える（準正常値は使い、資料不足などは使わない）", () => {
+    const row = (hour: number, direction: string): string =>
+      `<tr>${[String(hour), "", "", "", "", "", "", "", "2.0", direction].map((c) => `<td>${c}</td>`).join("")}</tr>`;
+    const html = `<table id='tablefix1'>${row(1, "北西 )")}${row(2, "南 ]")}${row(3, "静穏")}</table>`;
+    expect(parseHourlyWind(html).map((h) => h.direction)).toEqual(["北西", "", "静穏"]);
+  });
+
   it("1日分の表から1〜24時の風を読み、日平均の風ベクトルを出す", () => {
     const hours = parseHourlyWind(loadFixture("env/amedas-hourly-2026-06-22.html"));
     expect(hours).toHaveLength(24);
