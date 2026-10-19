@@ -19,6 +19,7 @@ export async function fetchText(url: string, fetchFn: FetchLike): Promise<string
 }
 
 // 2回目以降の取得の前に intervalMs 待つ（相手のサーバーに負担をかけない）
+// 順に1件ずつ取る前提。同時に呼ぶと間隔が空かない
 export function throttle(fetchFn: FetchLike, sleep: (ms: number) => Promise<void>, intervalMs: number): FetchLike {
   let hasFetched = false;
   return async (url, init) => {
