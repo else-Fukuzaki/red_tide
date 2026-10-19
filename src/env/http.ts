@@ -29,7 +29,8 @@ export function throttle(fetchFn: FetchLike, sleep: (ms: number) => Promise<void
   };
 }
 
-// 同じ URL は1回の実行で1度だけ取る（1か月分・1年分のページを日ごとに取り直さない）
+// 同じ URL は1回の実行で1度だけ取る（1か月分・1年分のページを日ごとに取り直さない）。
+// 失敗も覚えるので、一時的な失敗があると同じ実行の中では同じページを使う日がすべて error になる（次の実行で取り直す）
 export function memoizedFetchText(fetchFn: FetchLike): (url: string) => Promise<string> {
   const cache = new Map<string, Promise<string>>();
   return (url) => {
