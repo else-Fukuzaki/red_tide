@@ -36,4 +36,18 @@ describe("env files", () => {
     await writeFile(join(dir, "2026-06-22.json"), "{");
     await expect(readEnvDays(dir)).rejects.toThrow("2026-06-22.json を読めない");
   });
+
+  it("JSON としては正しいが節が欠けたファイルも、ファイル名付きで失敗させる", async () => {
+    const dir = envDir(dataDir);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "2026-06-22.json"), JSON.stringify({ date: "2026-06-22" }));
+    await expect(readEnvDays(dir)).rejects.toThrow("2026-06-22.json を読めない");
+  });
+
+  it("中の日付がファイル名と違うファイルは失敗させる", async () => {
+    const dir = envDir(dataDir);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "2026-06-22.json"), JSON.stringify(envDay("2026-06-21")));
+    await expect(readEnvDays(dir)).rejects.toThrow("2026-06-22.json の日付がファイル名と合わない");
+  });
 });
