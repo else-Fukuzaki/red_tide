@@ -3,7 +3,7 @@ import { dataPaths, listObservationDates } from "../ingest/files";
 import { collectEnvDay } from "./collect";
 import { envDir, readEnvDays, writeEnvDay } from "./files";
 import { memoizedFetchText, throttle } from "./http";
-import { errorMessages, jstDate, planEnvDates } from "./plan";
+import { errorMessages, planEnvDates } from "./plan";
 
 export interface EnvDeps {
   fetchFn: FetchLike;
@@ -24,7 +24,7 @@ const REQUEST_INTERVAL_MS = 1000; // どのデータ源にも1秒に1件
 export async function runEnv(deps: EnvDeps): Promise<EnvResult> {
   const dates = await listObservationDates(dataPaths(deps.dataDir).observationsDir);
   const dir = envDir(deps.dataDir);
-  const targets = planEnvDates(dates, await readEnvDays(dir), jstDate(deps.now()));
+  const targets = planEnvDates(dates, await readEnvDays(dir));
   deps.log(`観測日 ${dates.length} 日、環境データを取る日 ${targets.length} 日`);
   const get = memoizedFetchText(throttle(deps.fetchFn, deps.sleep, REQUEST_INTERVAL_MS));
   let result: EnvResult = { written: [], errors: [] };
