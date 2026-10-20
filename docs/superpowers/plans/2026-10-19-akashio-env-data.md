@@ -1,6 +1,6 @@
 # 赤潮アプリ 計画②：環境データ Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** 観測日ごとに、気温・日照・降水・風（アメダス阿久根）、潮位・満干・潮名（潮位推算 阿久根・月齢）、水温・潮流（Open-Meteo Marine、2022-11-22 までの水温は NOAA OISST）を取って `data/env/YYYY-MM-DD.json` に保存し、毎日の取り込みで自動更新する。
 
@@ -84,12 +84,12 @@ data/env/YYYY-MM-DD.json     取得結果（Task 14 の初回取得で作る）
 
 型だけなのでテストは無い。型チェックで確かめる。
 
-- [ ] **Step 1: 保存済みの応答があることを確かめる**
+- [x] **Step 1: 保存済みの応答があることを確かめる**
 
 Run: `ls tests/fixtures/env/`
 Expected: `amedas-daily-2026-06.html  amedas-hourly-2026-06-22.html  marine-2021-07-07.json  marine-2026-06-22.json  oisst-2021-07-07.csv  tide-ZJ-2026.txt`
 
-- [ ] **Step 2: `src/types.ts` の末尾に追加する**
+- [x] **Step 2: `src/types.ts` の末尾に追加する**
 
 ```ts
 // ---- 環境データ（data/env/YYYY-MM-DD.json。設計書 5章）----
@@ -164,12 +164,12 @@ export interface EnvDayFile {
 }
 ```
 
-- [ ] **Step 3: 型チェック**
+- [x] **Step 3: 型チェック**
 
 Run: `npm run typecheck`
 Expected: エラーなし
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/types.ts
@@ -186,7 +186,7 @@ git commit -m "feat: 環境データの JSON の形を決める"
 
 気象庁 etrn のページは表の id が `id='tablefix1'`（一重引用符）なので、一重・二重のどちらでも見つける。
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/env/htmlTable.test.ts`:
 
@@ -212,12 +212,12 @@ describe("tableRows", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/htmlTable.test.ts`
 Expected: FAIL（`src/env/htmlTable` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/round.ts`:
 
@@ -250,12 +250,12 @@ export function tableRows(html: string, tableId: string): string[][] {
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/htmlTable.test.ts`
 Expected: 3 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/round.ts src/env/htmlTable.ts tests/env/htmlTable.test.ts
@@ -277,7 +277,7 @@ git commit -m "feat: 環境データ用に HTML の表を行に分ける"
 
 風ベクトルは「風が吹いていく向き」。北風（北から吹く、0°）なら南向きなので `u = -速さ × sin(0°) = 0`、`v = -速さ × cos(0°) = -速さ`。
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/env/amedas.test.ts`:
 
@@ -348,12 +348,12 @@ describe("parseHourlyWind / windVector", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/amedas.test.ts`
 Expected: FAIL（`src/env/amedas` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/amedas.ts`:
 
@@ -445,12 +445,12 @@ export function windVector(hours: readonly HourlyWind[]): WindDay | null {
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/amedas.test.ts`
 Expected: 15 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/amedas.ts tests/env/amedas.test.ts
@@ -475,7 +475,7 @@ git commit -m "feat: アメダス阿久根の気温・降水・日照と日平�
 | 81〜108 | 満潮4組（時刻4桁 + 潮位3桁。時刻は "時2桁 分2桁" を空白で詰める。例 " 1 7" = 01:07。無い組は "9999999"） |
 | 109〜136 | 干潮4組（同じ形） |
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/env/tide.test.ts`:
 
@@ -524,12 +524,12 @@ describe("parseTideYear", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/tide.test.ts`
 Expected: FAIL（`src/env/tide` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/tide.ts`:
 
@@ -589,12 +589,12 @@ export function parseTideYear(text: string): ReadonlyMap<string, TideDay> {
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/tide.test.ts`
 Expected: 6 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/tide.ts tests/env/tide.test.ts
@@ -611,7 +611,7 @@ git commit -m "feat: 潮位推算 阿久根の毎時潮位・満干・潮位差�
 
 テストの新月の時刻は、計算値と実際の時刻（国立天文台などの暦）の差が 2 分以内であることを確かめたもの。
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/env/moon.test.ts`:
 
@@ -669,12 +669,12 @@ describe("tideName", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/moon.test.ts`
 Expected: FAIL（`src/env/moon` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/moon.ts`:
 
@@ -746,12 +746,12 @@ export function tideName(age: number): TideName {
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/moon.test.ts`
 Expected: 23 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/moon.ts tests/env/moon.test.ts
@@ -768,7 +768,7 @@ git commit -m "feat: 正午の月齢と潮名（目安）を計算する"
 
 `ocean_current_direction` は流れていく向き（Open-Meteo の説明: "Direction following the flow of the current"、0° = 北へ）。速さは km/h で返るので m/s に直す。
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/env/marine.test.ts`:
 
@@ -814,12 +814,12 @@ describe("parseMarine", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/marine.test.ts`
 Expected: FAIL（`src/env/marine` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/marine.ts`:
 
@@ -868,12 +868,12 @@ export function parseMarine(json: unknown): MarineDay {
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/marine.test.ts`
 Expected: 5 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/marine.ts tests/env/marine.test.ts
@@ -890,7 +890,7 @@ git commit -m "feat: Open-Meteo Marine の水温の日平均と時間ごとの�
 
 ERDDAP は `[` `]` を符号化しないと受け付けない。`(` `)` `:` はそのままでよい（2026-10-19 に curl で確認）。範囲外の日付は HTTP 503 になる（`fetchText` で error になる）。
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/env/oisst.test.ts`:
 
@@ -923,12 +923,12 @@ describe("parseOisst", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/oisst.test.ts`
 Expected: FAIL（`src/env/oisst` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/oisst.ts`:
 
@@ -955,12 +955,12 @@ export function parseOisst(csv: string): number | null {
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/oisst.test.ts`
 Expected: 4 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/oisst.ts tests/env/oisst.test.ts
@@ -977,7 +977,7 @@ git commit -m "feat: NOAA OISST の水温を読む（2022-11-22 までの穴埋�
 
 `FetchLike` は計画①の `src/ingest/blog.ts` のものを使う。ブログ用の `request` はリダイレクトを手で扱うため別にしている。
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/env/http.test.ts`:
 
@@ -1029,12 +1029,12 @@ describe("memoizedFetchText", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/http.test.ts`
 Expected: FAIL（`src/env/http` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/http.ts`:
 
@@ -1082,12 +1082,12 @@ export function memoizedFetchText(fetchFn: FetchLike): (url: string) => Promise<
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/http.test.ts`
 Expected: 4 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/http.ts tests/env/http.test.ts
@@ -1102,7 +1102,7 @@ git commit -m "feat: 環境データの取得で間隔を空け、同じペー�
 - Create: `src/env/plan.ts`, `tests/env/fixtures.ts`
 - Test: `tests/env/plan.test.ts`
 
-- [ ] **Step 1: テスト用の EnvDayFile と、失敗するテストを書く**
+- [x] **Step 1: テスト用の EnvDayFile と、失敗するテストを書く**
 
 `tests/env/fixtures.ts`:
 
@@ -1179,12 +1179,12 @@ describe("planEnvDates", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/plan.test.ts`
 Expected: FAIL（`src/env/plan` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/plan.ts`:
 
@@ -1221,12 +1221,12 @@ export function planEnvDates(observationDates: readonly string[], existing: Read
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/plan.test.ts`
 Expected: 6 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/plan.ts tests/env/fixtures.ts tests/env/plan.test.ts
@@ -1243,7 +1243,7 @@ git commit -m "feat: 環境データを取る日を決める（無い日・直�
 - Create: `src/env/files.ts`
 - Test: `tests/env/files.test.ts`
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/ingest/files.test.ts` の import に `listObservationDates` を足す:
 
@@ -1309,12 +1309,12 @@ describe("env files", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/ingest/files.test.ts tests/env/files.test.ts`
 Expected: FAIL（`listObservationDates` と `src/env/files` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/ingest/files.ts` の `export async function readRaw(` の直前に追加する（`listFiles` と `DAY_FILE` は同じファイルにある）:
 
@@ -1374,12 +1374,12 @@ export async function writeEnvDay(dir: string, day: EnvDayFile): Promise<void> {
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/ingest/files.test.ts tests/env/files.test.ts`
 Expected: すべて passed（`tests/env/files.test.ts` は 3 件）
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/ingest/files.ts tests/ingest/files.test.ts src/env/files.ts tests/env/files.test.ts
@@ -1404,7 +1404,7 @@ git commit -m "feat: 観測日の一覧と環境データのファイルの読�
 | Open-Meteo | 取れない、形が違う（水温・潮流とも error） | 潮流の値が無い |
 | OISST（Open-Meteo に水温が無い日だけ） | 取れない、読めない | NaN |
 
-- [ ] **Step 1: 保存済みの応答の対応表と、失敗するテストを書く**
+- [x] **Step 1: 保存済みの応答の対応表と、失敗するテストを書く**
 
 `tests/env/sources.ts`:
 
@@ -1509,12 +1509,12 @@ describe("collectEnvDay", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/collect.test.ts`
 Expected: FAIL（`src/env/collect` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/collect.ts`:
 
@@ -1621,12 +1621,12 @@ export async function collectEnvDay(date: string, get: GetText, fetchedAt: strin
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/collect.test.ts`
 Expected: 5 passed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/collect.ts tests/env/sources.ts tests/env/collect.test.ts
@@ -1641,7 +1641,7 @@ git commit -m "feat: 1日分の環境データをデータ源ごとに集める"
 - Create: `src/env/run.ts`
 - Test: `tests/env/run.test.ts`
 
-- [ ] **Step 1: 失敗するテストを書く**
+- [x] **Step 1: 失敗するテストを書く**
 
 `tests/env/run.test.ts`:
 
@@ -1741,12 +1741,12 @@ describe("runEnv", () => {
 });
 ```
 
-- [ ] **Step 2: 失敗を確かめる**
+- [x] **Step 2: 失敗を確かめる**
 
 Run: `npx vitest run tests/env/run.test.ts`
 Expected: FAIL（`src/env/run` が無い）
 
-- [ ] **Step 3: 実装する**
+- [x] **Step 3: 実装する**
 
 `src/env/run.ts`:
 
@@ -1792,17 +1792,17 @@ export async function runEnv(deps: EnvDeps): Promise<EnvResult> {
 }
 ```
 
-- [ ] **Step 4: パスを確かめる**
+- [x] **Step 4: パスを確かめる**
 
 Run: `npx vitest run tests/env/run.test.ts`
 Expected: 4 passed
 
-- [ ] **Step 5: 全体の確認**
+- [x] **Step 5: 全体の確認**
 
 Run: `npm run typecheck && npx vitest run --coverage`
 Expected: 型エラーなし。全テスト passed。`All files` の各値が 80% 以上（`src/env/cli.ts` は Task 13 まで無い）
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/env/run.ts tests/env/run.test.ts
@@ -1817,7 +1817,7 @@ git commit -m "feat: 観測日ごとに環境データを取って保存する"
 - Create: `src/env/cli.ts`
 - Modify: `package.json`（scripts）、`vitest.config.ts`（coverage.exclude）、`.github/workflows/ingest.yml`
 
-- [ ] **Step 1: 入口を作る**
+- [x] **Step 1: 入口を作る**
 
 `src/env/cli.ts`:
 
@@ -1856,7 +1856,7 @@ try {
 }
 ```
 
-- [ ] **Step 2: スクリプトとカバレッジの設定**
+- [x] **Step 2: スクリプトとカバレッジの設定**
 
 `package.json` の `"scripts"` の `"ingest"` の次の行に追加する:
 
@@ -1870,7 +1870,7 @@ try {
       exclude: ["src/ingest/cli.ts", "src/env/cli.ts"],
 ```
 
-- [ ] **Step 3: Actions に環境データ取得の段を足す**
+- [x] **Step 3: Actions に環境データ取得の段を足す**
 
 `.github/workflows/ingest.yml` を次の内容にする（変更点: `timeout-minutes` 20 → 30、「環境データ取得」の段、commit のメッセージ、失敗の通知の条件）:
 
@@ -1926,12 +1926,12 @@ jobs:
         run: exit 1
 ```
 
-- [ ] **Step 4: 確認**
+- [x] **Step 4: 確認**
 
 Run: `npm run typecheck && npx vitest run --coverage`
 Expected: 型エラーなし。全テスト passed。カバレッジ 80% 以上
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/env/cli.ts package.json vitest.config.ts .github/workflows/ingest.yml
@@ -1946,14 +1946,14 @@ git commit -m "feat: npm run env を追加し、毎日の取り込みで環境�
 - Create: `data/env/*.json`（196 日分）
 - Modify: `docs/superpowers/specs/2026-10-15-akashio-app-design.md`（4章・5章・10章）
 
-- [ ] **Step 1: 初回取得**
+- [x] **Step 1: 初回取得**
 
 約 460 件（アメダス日ごと 16、時間ごと 196、潮位 6、Open-Meteo 196、OISST 43）を1秒間隔で取るので、8 分ほどかかる。
 
 Run: `npm run env`
 Expected: 最後の行が `保存 196 日、取れなかったデータ 0 件`。error があった場合は、表示された URL を確かめ、一時的なものならもう一度 `npm run env` を実行する（error の日だけ取り直す）
 
-- [ ] **Step 2: 中身を確かめる**
+- [x] **Step 2: 中身を確かめる**
 
 Run:
 
@@ -1980,12 +1980,12 @@ Expected（調査の結果から見込んだ数）:
 
 数が違う場合は、`missing` の日の `message` を見て理由を確かめてから進める
 
-- [ ] **Step 3: 回帰がないことを確かめる**
+- [x] **Step 3: 回帰がないことを確かめる**
 
 Run: `npm test && npm run corpus:check`
 Expected: どちらも成功（環境データは観測データに影響しない）
 
-- [ ] **Step 4: 設計書を更新する**
+- [x] **Step 4: 設計書を更新する**
 
 `docs/superpowers/specs/2026-10-15-akashio-app-design.md`:
 
@@ -2021,7 +2021,7 @@ current  { status, message, data: { hourly: [{ hour, speedMs, towardDeg }] } }  
 - **環境データ**: `npm run env` が観測日ごとの環境データを取って `data/env/` に保存する（毎日の取り込みのあとに Actions が実行）。取り直したい日はそのファイルを消してから実行する
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add data/env docs/superpowers/specs/2026-10-15-akashio-app-design.md
