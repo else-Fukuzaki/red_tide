@@ -38,9 +38,9 @@ app.get('/api/data/:date', (req, res) => {
 
 // ホームページ
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '../prototype/ui-template.html'));
+  res.sendFile(path.join(__dirname, '../prototype/dist/standalone/index.html'));
 });
 
-app.listen(PORT, () => {
+app.listen(Number(PORT), '127.0.0.1', () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
