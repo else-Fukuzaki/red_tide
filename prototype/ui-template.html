@@ -113,6 +113,7 @@ h2 { font-family: var(--font-display); font-size: 18px; margin: 0; text-wrap: ba
 .mapbox .detail { pointer-events: none; }
 .view-toggle { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
 .view-toggle .chip { background: var(--surface); box-shadow: var(--shadow); }
+.view-toggle .chip[aria-pressed="true"] { background: #ffffff; color: #000000; } /* 暗い配色でも読めるよう背景も固定 */
 .attrib { position: absolute; left: 6px; bottom: 4px; font-size: 10px; color: var(--muted); background: var(--surface); padding: 0 4px; border-radius: 3px; opacity: 0.85; }
 .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: var(--muted); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
@@ -173,7 +174,7 @@ h2 { font-family: var(--font-display); font-size: 18px; margin: 0; text-wrap: ba
     </div>
   </div>
 </header>
-<div class="proto"><div class="wrap">画面の試作です。データは東町赤潮調査情報ブログの2026年6月21日・22日の実記事を自動で読み取ったもので、地点の位置は仮です。</div></div>
+<div class="proto"><div class="wrap">データは東町赤潮調査情報ブログの記事を自動で読み取ったものです（毎日19時に更新）。地点の位置は仮です。</div></div>
 
 <main>
   <section class="wrap screen" id="s-today" aria-label="今日の状況"></section>
@@ -228,12 +229,16 @@ function esc(text) {
 }
 function fmtDate(iso) {
   const d = new Date(`${iso}T00:00:00+09:00`);
-  return `${d.getMonth() + 1}/${d.getDate()}（${"日月火水木金土"[d.getDay()]}）`;
+  return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}（${"日月火水木金土"[d.getDay()]}）`;
 }
 function fmtValue(v) { return v === null || v === undefined ? "−" : v.toLocaleString("ja-JP"); }
 function levelColor(level) { return level ? `var(--lv-${level})` : "var(--lv-na)"; }
 function day() { return DATA.days[state.dayIndex]; }
-function prevDay() { return DATA.days[state.dayIndex - 1] ?? null; }
+// 前回比に使う日。前の年の最後の観測日とは比べない
+function prevDay() {
+  const before = DATA.days[state.dayIndex - 1];
+  return before && before.date.slice(0, 4) === day().date.slice(0, 4) ? before : null;
+}
 function topLevel(levels) { return levels.reduce((a, l) => (l && (!a || RANK[l] > RANK[a]) ? l : a), null); }
 function stationLevel(s) { return s.level; }
 function sortStations(list) {
@@ -277,7 +282,7 @@ function renderToday() {
     </div>
     <div class="comment">${d.comment.map((c) => `<p>${esc(c)}</p>`).join("")}
       ${d.sourceUrls.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">ブログの記事を開く</a>`).join(" ")}</div>
-    <div class="pending">気温・水温・潮・満干は、環境データ（第2段階）を取り込んだあとにここに表示します。</div>
+    <div class="pending">気温・水温・潮・満干の表示は準備中です。</div>
     <div class="section-head"><h2>地点（危険度の高い順）</h2><span class="note">${filtered.length} 地点</span></div>
     <div class="chips" role="group" aria-label="区分で絞り込む">
       ${[["all", "すべて"], ["offshore", "沖合"], ["fisher", "漁業者検鏡"]].map(([k, t]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${state.filter === k}">${t}</button>`).join("")}
@@ -576,7 +581,7 @@ function renderSimilar() {
   const weights = [["赤潮が出ている地点の並び", 40], ["風向・風速（アメダス阿久根）", 25], ["潮（大潮・小潮、潮位差）", 20], ["気温・水温", 15]];
   document.getElementById("s-similar").innerHTML = `
     <div class="section-head"><h2>${fmtDate(day().date)} に似た過去の日</h2></div>
-    <div class="pending">似た過去日は、風・潮・気温のデータ（第2段階）と過去の全記事を取り込んだあとに表示します。ここでは、どのように比べるかをお見せします。</div>
+    <div class="pending">似た過去日の表示は準備中です。ここでは、どのように比べるかをお見せします。</div>
     <div class="weights">${weights.map(([t, w]) => `<div class="weight"><span>${t}</span><b>${w}%</b><div class="bar"><span style="width:${w}%"></span></div></div>`).join("")}</div>
     <ol class="steps">
       <li>同じ時期（前後30日）の過去の観測日から、近さが 0.7 以上の日を最大3件出します</li>
@@ -588,11 +593,11 @@ function renderSimilar() {
 
 function renderHistory() {
   document.getElementById("s-history").innerHTML = `
-    <div class="section-head"><h2>観測日の一覧</h2><span class="note">試作では2日分</span></div>
+    <div class="section-head"><h2>観測日の一覧</h2><span class="note">${DATA.days.length}日分</span></div>
     <div class="daylist">${[...DATA.days].map((d, i) => ({ d, i })).reverse().map(({ d, i }) => `
       <button type="button" class="row" data-day="${i}"><span class="sw" style="background:${levelColor(d.summary.maxLevel)}"></span><b>${fmtDate(d.date)}</b>
         <span class="tag">${d.summary.maxLevel ? LEVEL_TEXT[d.summary.maxLevel] : "判定なし"}</span><span class="v">${d.stations.length} 地点</span></button>`).join("")}</div>
-    <p class="note">本番では、2021年からの約280記事を日付から選べるようにします。</p>`;
+    <p class="note">日付を押すと、その日の状況を表示します。</p>`;
 }
 
 function openSheet(key) {
@@ -630,7 +635,7 @@ function closeSheet() { document.getElementById("sheet").hidden = true; }
 function render() {
   const d = day();
   document.getElementById("date").textContent = fmtDate(d.date);
-  document.getElementById("ingested").textContent = `最終取り込み: ${fmtDate(DATA.days.at(-1).date)} の記事まで（試作）`;
+  document.getElementById("ingested").textContent = `最終取り込み: ${fmtDate(DATA.days.at(-1).date)} の記事まで`;
   document.getElementById("prev").disabled = state.dayIndex === 0;
   document.getElementById("next").disabled = state.dayIndex === DATA.days.length - 1;
   ({ today: renderToday, map: renderMap, similar: renderSimilar, history: renderHistory })[state.tab]();
